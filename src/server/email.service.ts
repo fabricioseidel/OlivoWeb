@@ -14,10 +14,10 @@ function getResend() {
 
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
 const FROM_NAME = process.env.RESEND_FROM_NAME || "OlivoMarket";
-const DEFAULT_WHATSAPP_PHONE = process.env.NEXT_PUBLIC_STORE_WHATSAPP || process.env.STORE_WHATSAPP_PHONE || "56984527980";
+const DEFAULT_WHATSAPP_PHONE = process.env.NEXT_PUBLIC_STORE_WHATSAPP || process.env.STORE_WHATSAPP_PHONE || "56920639745";
 
 function resolveWhatsAppLink(phone?: string | null, message = "Hola OlivoMarket! Tengo una consulta sobre mi pedido."): string {
-  const target = normalizeWhatsAppPhone(phone) || normalizeWhatsAppPhone(DEFAULT_WHATSAPP_PHONE) || "56984527980";
+  const target = normalizeWhatsAppPhone(phone) || normalizeWhatsAppPhone(DEFAULT_WHATSAPP_PHONE) || "56920639745";
   return whatsappLink(target, message);
 }
 

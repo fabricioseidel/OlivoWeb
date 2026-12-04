@@ -4,6 +4,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { BUSINESS } from "@/lib/seo/business";
 import DespachoInfo from "@/components/seo/DespachoInfo";
+import { ENTREGA } from "@/lib/shipping-policy";
 import { Breadcrumbs, QaPlano, WhatsappCta } from "@/components/seo/LocalBlocks";
 
 export const metadata: Metadata = {
@@ -39,7 +40,7 @@ const QA = [
   {
     pregunta: "¿Cuándo llega mi pedido?",
     respuesta:
-      "Entre las 08:00 y las 14:00: el mismo día si entró antes de las 08:00, y al día siguiente si entró después. Sobre $35.000 el envío es gratis.",
+      `De ${ENTREGA.ventana}: el mismo día si entró antes de las ${ENTREGA.corteMismoDia}, y al día siguiente si entró después. Sobre $35.000 el envío es gratis.`,
   },
 ];
 
@@ -82,9 +83,9 @@ export default function DeliverySanJoaquinPage() {
           <p className="text-gray-700 leading-relaxed">
             En San Joaquín el costo se calcula por los kilómetros recorridos desde el local, y como la
             conexión por Alessandri es directa, el trayecto queda en el rango corto de nuestra
-            cobertura. Sobre $35.000 de compra el despacho es gratis. Entregamos entre las 08:00 y las
-            14:00: si tu pedido entra antes de las 08:00 sale ese mismo día, y si entra después queda
-            para el día siguiente en la misma ventana horaria.
+            cobertura. Sobre $35.000 de compra el despacho es gratis. Entregamos de {ENTREGA.ventana}: si
+            tu pedido entra antes de las {ENTREGA.corteMismoDia} puede salir ese mismo día, y si entra
+            después queda para el día siguiente.
           </p>
         </section>
 

@@ -125,8 +125,8 @@ export function serviceSchema(slug: CourierSlug): JsonLdObject | null {
   const service = BUSINESS.services.find((s) => s.slug === slug);
   if (!service) return null;
 
-  // Chilexpress tiene horario propio (no opera fin de semana); el resto se
-  // atiende en el horario corrido del minimarket.
+  // Un courier puede tener horario propio; si no, se atiende en el horario
+  // corrido del minimarket (hoy, todos).
   const horas = service.horarioPropio
     ? [service.horarioPropio]
     : BUSINESS.openingHours;

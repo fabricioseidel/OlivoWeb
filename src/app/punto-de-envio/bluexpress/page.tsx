@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "Bluexpress en Ñuñoa | Punto de Entrega y Retiro",
   description:
-    "Punto Bluexpress en Ñuñoa, Av. José Pedro Alessandri 2010: envío, pickup, devoluciones, impresión de etiquetas en el local y sistema de cobro de encomiendas. Atención de lunes a domingo.",
+    "Punto Bluexpress en Ñuñoa, Av. José Pedro Alessandri 2010: envío, pickup, devoluciones, impresión de etiquetas en el local y sistema de cobro de encomiendas. Atención de lunes a viernes de 10:00 a 19:00.",
   alternates: { canonical: "/punto-de-envio/bluexpress" },
   openGraph: {
     locale: "es_CL",
@@ -78,7 +78,7 @@ const QA = [
   {
     pregunta: "¿Hasta qué hora puedo pasar?",
     respuesta:
-      "En el horario del minimarket: lunes a viernes de 07:45 a 20:30, sábado y domingo de 10:00 a 18:00.",
+      "En el horario del minimarket: lunes a viernes de 10:00 a 19:00. Sábado y domingo el local está cerrado.",
   },
 ];
 
@@ -108,7 +108,7 @@ export default function BluexpressPage() {
           regiones. El problema típico es que la entrega a domicilio pasa cuando no hay nadie en casa
           y el paquete queda dando vueltas. Redirigirlo a un punto con horario extendido resuelve eso:
           el paquete te espera en el local y lo retiras cuando puedas dentro del horario de atención,
-          incluido el fin de semana.
+          de lunes a viernes de 10:00 a 19:00.
         </p>
 
         <section className="mt-8 space-y-4">
@@ -141,8 +141,8 @@ export default function BluexpressPage() {
           <h2 className="o-h2 text-neutral-900">Horario de colecta</h2>
           <ColectaBlock />
           <p className="text-gray-700 leading-relaxed">
-            Recibimos encomiendas Bluexpress todos los días en el horario del minimarket, incluidos
-            sábado y domingo, pero la colecta ocurre de lunes a viernes. El plazo de entrega posterior
+            Recibimos encomiendas Bluexpress en el horario del minimarket, de lunes a viernes de 10:00
+            a 19:00, y la colecta pasa antes de las 16:00. El plazo de entrega posterior
             depende del servicio contratado en la app de Bluexpress, no del punto.
           </p>
         </section>

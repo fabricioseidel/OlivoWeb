@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: "Punto de Envío en Ñuñoa | MercadoLibre y Couriers",
   description:
-    "Punto de retiro y envío de encomiendas en Ñuñoa: MercadoLibre, Chilexpress, Bluexpress y Correos de Chile en Av. José Pedro Alessandri 2010. Impresión de etiquetas, sin cita previa y atención de lunes a domingo.",
+    "Punto de retiro y envío de encomiendas en Ñuñoa: MercadoLibre, Chilexpress, Bluexpress y Correos de Chile en Av. José Pedro Alessandri 2010. Impresión de etiquetas, sin cita previa y atención de lunes a viernes de 10:00 a 19:00.",
   alternates: { canonical: "/punto-de-envio" },
   openGraph: {
     locale: "es_CL",
@@ -39,12 +39,12 @@ const FAQS = [
   {
     pregunta: "¿Hasta qué hora puedo dejar un paquete?",
     respuesta:
-      "Puedes dejarlo a cualquier hora del horario del minimarket: no rechazamos paquetes. Lo que sí tiene hora es la colecta, que pasa de lunes a viernes antes de las 16:00. Si llegas después, el paquete se recibe igual y sale en la colecta del día siguiente.",
+      "Hasta el cierre del minimarket, a las 19:00 de lunes a viernes: no rechazamos paquetes. Lo que sí tiene hora es la colecta, que pasa de lunes a viernes antes de las 16:00. Si llegas después, el paquete se recibe igual y sale en la colecta del día hábil siguiente.",
   },
   {
-    pregunta: "¿Atienden todos los couriers el fin de semana?",
+    pregunta: "¿Atienden el fin de semana?",
     respuesta:
-      "MercadoLibre, Bluexpress y Correos de Chile sí, en el horario del minimarket (sábado y domingo de 10:00 a 18:00). Chilexpress es la excepción: opera solo de lunes a viernes de 08:00 a 20:00.",
+      "No. Los cuatro couriers se atienden en el horario del minimarket, de lunes a viernes de 10:00 a 19:00. Sábado y domingo el local está cerrado.",
   },
   {
     pregunta: "¿Puedo pagar una encomienda en el local?",
@@ -76,7 +76,7 @@ const QA = [
   {
     pregunta: "¿Está abierto ahora?",
     respuesta:
-      "El minimarket abre lunes a viernes de 07:45 a 20:30, y sábado y domingo de 10:00 a 18:00. Chilexpress solo lunes a viernes de 08:00 a 20:00.",
+      "El minimarket y el punto de envíos atienden de lunes a viernes de 10:00 a 19:00. Sábado y domingo está cerrado.",
   },
 ];
 
@@ -103,9 +103,8 @@ export default function PuntoDeEnvioPage() {
 
         <p className="mt-4 text-gray-700 leading-relaxed">
           La ventaja de un punto asociado frente a una sucursal es el horario y la cercanía: estamos
-          sobre una avenida principal, abrimos a las 07:45 de lunes a viernes y no cerramos al
-          mediodía. MercadoLibre, Bluexpress y Correos de Chile se atienden también sábado y domingo;
-          Chilexpress es el único que opera solo en días hábiles. Además, mientras dejas o retiras el
+          sobre una avenida principal, atendemos de lunes a viernes de 10:00 a 19:00 y no cerramos al
+          mediodía. Los cuatro couriers se atienden en ese mismo horario. Además, mientras dejas o retiras el
           paquete puedes aprovechar de comprar en el minimarket, que funciona en el mismo lugar.
         </p>
 
@@ -153,7 +152,7 @@ export default function PuntoDeEnvioPage() {
                   <td className="py-3 pr-4">Sí</td>
                   <td className="py-3 pr-4">—</td>
                   <td className="py-3 pr-4">No</td>
-                  <td className="py-3 font-bold">L-V 08:00–20:00</td>
+                  <td className="py-3">Corrido</td>
                 </tr>
                 <tr>
                   <td className="py-3 pr-4 font-bold text-gray-900">Correos de Chile</td>
@@ -167,9 +166,9 @@ export default function PuntoDeEnvioPage() {
             </table>
           </div>
           <p className="text-sm text-gray-500">
-            &quot;Corrido&quot; significa el horario completo del minimarket, incluidos sábado y
-            domingo. Chilexpress es el único courier que no opera los fines de semana. Bluexpress es
-            el único con impresión de etiquetas y sistema de cobro en el local.
+            &quot;Corrido&quot; significa el horario completo del minimarket: lunes a viernes de
+            10:00 a 19:00, sin cerrar a mediodía. Bluexpress es el único con impresión de etiquetas y
+            sistema de cobro en el local.
           </p>
         </section>
 

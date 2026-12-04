@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "Punto MercadoLibre en Ñuñoa | Retiro y Devolución",
   description:
-    "Retira, envía, devuelve y cambia compras de MercadoLibre en Ñuñoa, en Av. José Pedro Alessandri 2010. Punto asociado con código QR, 7 días de plazo para retirar y atención de lunes a domingo.",
+    "Retira, envía, devuelve y cambia compras de MercadoLibre en Ñuñoa, en Av. José Pedro Alessandri 2010. Punto asociado con código QR, 7 días de plazo para retirar y atención de lunes a viernes de 10:00 a 19:00.",
   alternates: { canonical: "/punto-de-envio/mercadolibre" },
   openGraph: {
     locale: "es_CL",
@@ -73,7 +73,7 @@ const QA = [
   {
     pregunta: "¿Hasta qué hora atienden?",
     respuesta:
-      "En el horario del minimarket: lunes a viernes de 07:45 a 20:30, sábado y domingo de 10:00 a 18:00.",
+      "En el horario del minimarket: lunes a viernes de 10:00 a 19:00. Sábado y domingo el local está cerrado.",
   },
 ];
 
@@ -143,9 +143,9 @@ export default function MercadoLibrePage() {
           <h2 className="o-h2 text-neutral-900">Horario de colecta</h2>
           <ColectaBlock />
           <p className="text-gray-700 leading-relaxed">
-            Recibimos paquetes durante todo el horario del minimarket, incluidos sábado y domingo. La
-            colecta en sí ocurre de lunes a viernes, así que lo que dejes el fin de semana sale el
-            lunes. El tiempo de entrega posterior lo define el servicio que contrataste en la app de
+            Recibimos paquetes durante todo el horario del minimarket, de lunes a viernes de 10:00 a
+            19:00. La colecta pasa antes de las 16:00, así que lo que dejes después sale el día hábil
+            siguiente. El tiempo de entrega posterior lo define el servicio que contrataste en la app de
             MercadoLibre, no el punto.
           </p>
         </section>

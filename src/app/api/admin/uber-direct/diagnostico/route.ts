@@ -85,7 +85,7 @@ export async function GET() {
     detail: `Hora actual en Chile: ${horaStr}. Estado: ${abierta ? 'Abierta' : 'Cerrada'}.`,
     hint: abierta
       ? undefined
-      : 'El envío flash se oculta automáticamente cuando la tienda está cerrada (L-V 07:45–20:30, S-D 10:00–18:00) para evitar que Uber cobre viajes sin personal para despachar.',
+      : 'El envío flash se oculta automáticamente cuando la tienda está cerrada (L-V 10:00–19:00; sábado y domingo cerrado) para evitar que Uber cobre viajes sin personal para despachar.',
   });
 
   // 3. Prueba de autenticación y cotización real

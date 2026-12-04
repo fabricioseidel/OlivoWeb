@@ -31,29 +31,24 @@ const DOMINGO = "2024-01-07";
 const min = (h: number, m = 0) => h * 60 + m;
 
 describe("ventanas del envío económico", () => {
-  it("de lunes a viernes ofrece una sola ronda, 08:00 a 12:00", () => {
+  it("de lunes a viernes ofrece una sola ronda, recortada a la apertura de las 10:00", () => {
     for (const dia of [LUNES, VIERNES]) {
       const slots = slotsEconomicosForDate(dia);
       expect(slots).toHaveLength(1);
-      expect(slots[0].id).toBe("08:00-12:00");
+      expect(slots[0].id).toBe("10:00-12:00");
     }
   });
 
-  it("sábado y domingo ofrecen dos rondas, mañana y tarde", () => {
-    // Empiezan a las 10:00 y no a las 08:00 porque el fin de semana el local
-    // abre a esa hora y los pedidos salen de ahí.
+  it("sábado y domingo no hay ronda: el local está cerrado", () => {
     for (const dia of [SABADO, DOMINGO]) {
-      expect(slotsEconomicosForDate(dia).map((s) => s.id)).toEqual([
-        "10:00-12:00",
-        "14:00-18:00",
-      ]);
+      expect(slotsEconomicosForDate(dia)).toEqual([]);
     }
   });
 
-  it("cubre los siete días de la semana", () => {
-    // El reparto propio es la opción de base: si algún día quedara sin ronda,
-    // ese día el cliente sólo podría pagar el flash o retirar en tienda.
-    for (let i = 0; i < 7; i++) {
+  it("cubre todos los días hábiles", () => {
+    // El reparto propio es la opción de base: si un día hábil quedara sin
+    // ronda, ese día el cliente sólo podría pagar el flash o retirar en tienda.
+    for (let i = 0; i < 5; i++) {
       const dia = `2024-01-0${i + 1}`;
       expect(slotsEconomicosForDate(dia).length).toBeGreaterThan(0);
     }
@@ -62,8 +57,8 @@ describe("ventanas del envío económico", () => {
   it("ninguna ventana se sale del horario de atención del local", () => {
     for (const dia of [LUNES, VIERNES, SABADO, DOMINGO]) {
       for (const slot of slotsEconomicosForDate(dia)) {
-        expect(slot.startMin).toBeGreaterThanOrEqual(min(7, 45));
-        expect(slot.endMin).toBeLessThanOrEqual(min(20, 30));
+        expect(slot.startMin).toBeGreaterThanOrEqual(min(10));
+        expect(slot.endMin).toBeLessThanOrEqual(min(19));
       }
     }
   });
@@ -86,15 +81,17 @@ describe("corte de las 22:30", () => {
     // A las 02:00 la ronda de las 08:00 todavía no salió, pero el pedido no
     // pasó por ningún turno: no hay nadie que lo haya preparado.
     expect(primeraFechaEconomica(LUNES, min(2))).not.toBe(LUNES);
-    expect(economicoSlotEsValido(LUNES, "08:00-12:00", LUNES, min(2))).toBe(false);
+    expect(economicoSlotEsValido(LUNES, "10:00-12:00", LUNES, min(2))).toBe(false);
   });
 
   it("acepta una fecha y bloque que sí existen, y rechaza los que no", () => {
-    expect(economicoSlotEsValido("2024-01-02", "08:00-12:00", LUNES, min(10))).toBe(true);
-    // El bloque de la tarde sólo existe el fin de semana, no un martes.
+    expect(economicoSlotEsValido("2024-01-02", "10:00-12:00", LUNES, min(10))).toBe(true);
+    // No existe bloque de la tarde un martes.
     expect(economicoSlotEsValido("2024-01-02", "14:00-18:00", LUNES, min(10))).toBe(false);
     // Una fecha anterior a la primera ofrecible no se acepta aunque el bloque exista.
-    expect(economicoSlotEsValido(LUNES, "08:00-12:00", LUNES, min(10))).toBe(false);
+    expect(economicoSlotEsValido(LUNES, "10:00-12:00", LUNES, min(10))).toBe(false);
+    // Un sábado ya no se puede agendar: el local está cerrado.
+    expect(economicoSlotEsValido(SABADO, "10:00-12:00", LUNES, min(10))).toBe(false);
   });
 });
 
@@ -204,8 +201,8 @@ describe("zona de reparto", () => {
 describe("texto publicable", () => {
   it("se deriva de las ventanas reales, no se escribe a mano", () => {
     const v = ventanaEconomicaPublicable();
-    expect(v.semana).toBe("08:00 a 12:00");
-    expect(v.finDeSemana).toBe("10:00 a 12:00 y 14:00 a 18:00");
+    expect(v.semana).toBe("10:00 a 12:00");
+    expect(v.finDeSemana).toBe("sin reparto");
   });
 });
 

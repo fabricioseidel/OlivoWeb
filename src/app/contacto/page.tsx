@@ -26,7 +26,7 @@ const QA = [
   {
     pregunta: "¿Cuál es el horario de atención?",
     respuesta:
-      "Lunes a viernes de 07:45 a 20:30, sábado y domingo de 10:00 a 18:00.",
+      "Lunes a viernes de 10:00 a 19:00. Sábado y domingo cerrado.",
   },
 ];
 

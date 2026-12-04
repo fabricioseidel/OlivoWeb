@@ -135,9 +135,9 @@ export const BUSINESS = {
         "Reparto en Ñuñoa y comunas vecinas el mismo día si el pedido entra temprano.",
     },
     {
-      titulo: "Abierto todos los días",
+      titulo: "Horario corrido de lunes a viernes",
       detalle:
-        "De lunes a viernes desde las 07:45 y hasta las 20:30; sábados y domingos de 10:00 a 18:00.",
+        "De 10:00 a 19:00, sin cerrar a mediodía: compras y paquetes en una misma pasada.",
     },
     {
       titulo: "Productos venezolanos que no están en el supermercado",
@@ -204,10 +204,11 @@ export const BUSINESS = {
   openingHours: [
     {
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "07:45",
-      closes: "20:30",
+      opens: "10:00",
+      closes: "19:00",
     },
-    { dayOfWeek: ["Saturday", "Sunday"], opens: "10:00", closes: "18:00" },
+    // Sábado y domingo cerrado (confirmado por Fabri el 04-dic-2026). Un día
+    // sin tramo aquí deja sin despacho, sin flash y sin reparto a ese día.
   ] as OpeningHours[],
 
   /**
@@ -215,8 +216,8 @@ export const BUSINESS = {
    * Se mantiene en el mismo objeto para que no exista una segunda fuente.
    */
   openingHoursDisplay: [
-    { label: "Lunes a viernes", value: "07:45 – 20:30" },
-    { label: "Sábado y domingo", value: "10:00 – 18:00" },
+    { label: "Lunes a viernes", value: "10:00 – 19:00" },
+    { label: "Sábado y domingo", value: "Cerrado" },
   ],
 
   /**
@@ -226,7 +227,7 @@ export const BUSINESS = {
   colecta: {
     horaLimite: "16:00",
     resumen:
-      "Las compañías retiran de lunes a viernes antes de las 16:00. Seguimos recibiendo paquetes después de esa hora y también los fines de semana: simplemente salen en la siguiente colecta hábil, no se rechaza ninguno.",
+      "Las compañías retiran de lunes a viernes antes de las 16:00. Seguimos recibiendo paquetes después de esa hora, hasta el cierre a las 19:00: simplemente salen en la colecta del día hábil siguiente, no se rechaza ninguno.",
   },
 
   // ── Servicios de paquetería ─────────────────────────────────────────────
@@ -260,13 +261,9 @@ export const BUSINESS = {
         "Western Union",
         "Impresión de etiquetas",
       ],
-      // Único courier con horario propio: no opera fines de semana.
-      horarioPropio: {
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "08:00",
-        closes: "20:00",
-      },
-      horarioDisplay: "Lunes a viernes, 08:00 – 20:00",
+      // Desde dic-2026 todos los couriers se atienden en el horario del local.
+      horarioPropio: null,
+      horarioDisplay: "Horario corrido del minimarket",
     },
     {
       slug: "bluexpress",

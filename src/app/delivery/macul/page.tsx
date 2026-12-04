@@ -4,6 +4,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { BUSINESS } from "@/lib/seo/business";
 import DespachoInfo from "@/components/seo/DespachoInfo";
+import { ENTREGA } from "@/lib/shipping-policy";
 import { Breadcrumbs, QaPlano, WhatsappCta } from "@/components/seo/LocalBlocks";
 
 export const metadata: Metadata = {
@@ -82,9 +83,9 @@ export default function DeliveryMaculPage() {
           <p className="text-gray-700 leading-relaxed">
             Macul tiene el mismo <strong>tope de $1.500</strong> que Ñuñoa, por la cercanía con el
             local: es el valor máximo que pagas por el despacho, sin importar en qué punto de la comuna
-            estés. Sobre $35.000 de compra el envío queda sin costo. La entrega es entre las 08:00 y
-            las 14:00, el mismo día si el pedido entró antes de las 08:00 y al día siguiente si entró
-            después. También puedes retirar en el local: te avisamos por correo cuando esté listo,
+            estés. Sobre $35.000 de compra el envío queda sin costo. La entrega es de {ENTREGA.ventana},
+            el mismo día si el pedido entró antes de las {ENTREGA.corteMismoDia} y al día siguiente si
+            entró después. También puedes retirar en el local: te avisamos por correo cuando esté listo,
             normalmente en menos de una hora.
           </p>
         </section>

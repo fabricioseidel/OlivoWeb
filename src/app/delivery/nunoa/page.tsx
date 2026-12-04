@@ -4,6 +4,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { BUSINESS } from "@/lib/seo/business";
 import DespachoInfo from "@/components/seo/DespachoInfo";
+import { ENTREGA } from "@/lib/shipping-policy";
 import { Breadcrumbs, QaPlano, WhatsappCta } from "@/components/seo/LocalBlocks";
 
 export const metadata: Metadata = {
@@ -34,7 +35,7 @@ const QA = [
   {
     pregunta: "¿Cuánto demora el despacho en Ñuñoa?",
     respuesta:
-      "Se entrega entre las 08:00 y las 14:00: el mismo día si el pedido entra antes de las 08:00, y al día siguiente si entra después.",
+      `Se entrega de ${ENTREGA.ventana}. ${ENTREGA.resumen}`,
   },
   {
     pregunta: "¿Puedo retirar en tienda en vez de pedir despacho?",
@@ -85,8 +86,9 @@ export default function DeliveryNunoaPage() {
           <p className="text-gray-700 leading-relaxed">
             El despacho a Ñuñoa tiene un <strong>tope de $1.500</strong>: aunque la tarifa se calcula
             por distancia, en esta comuna nunca pagas más que eso. Y si tu compra supera los $35.000,
-            el envío es gratis. Entregamos entre las 08:00 y las 14:00: los pedidos que entran antes
-            de las 08:00 salen ese mismo día, y los posteriores al día siguiente en esa misma ventana.
+            el envío es gratis. Entregamos de {ENTREGA.ventana}: los pedidos que entran antes de las{" "}
+            {ENTREGA.corteMismoDia} pueden salir ese mismo día, y los posteriores se agendan para el día
+            siguiente.
             Si prefieres no esperar, el retiro en tienda queda listo en menos de una hora y te avisamos
             por correo apenas esté disponible.
           </p>

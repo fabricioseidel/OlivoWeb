@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "Chilexpress en Ñuñoa | Envío y Retiro de Encomiendas",
   description:
-    "Envía y retira encomiendas Chilexpress y Falabella en Ñuñoa, en Av. José Pedro Alessandri 2010. Punto de admisión abierto de lunes a viernes de 08:00 a 20:00, por orden de llegada y sin reservar hora.",
+    "Envía y retira encomiendas Chilexpress y Falabella en Ñuñoa, en Av. José Pedro Alessandri 2010. Punto de admisión abierto de lunes a viernes de 10:00 a 19:00, por orden de llegada y sin reservar hora.",
   alternates: { canonical: "/punto-de-envio/chilexpress" },
   openGraph: {
     locale: "es_CL",
@@ -79,7 +79,7 @@ const QA = [
   {
     pregunta: "¿Atienden Chilexpress los fines de semana?",
     respuesta:
-      "No. Chilexpress opera de lunes a viernes de 08:00 a 20:00. El minimarket abre igual el fin de semana, pero ese día no se admiten ni entregan encomiendas Chilexpress.",
+      "No. Chilexpress se atiende en el horario del minimarket, de lunes a viernes de 10:00 a 19:00. Sábado y domingo el local está cerrado.",
   },
 ];
 
@@ -101,8 +101,8 @@ export default function ChilexpressPage() {
           En Olivo Market, <strong>Av. José Pedro Alessandri 2010, Local A, Ñuñoa</strong>, funcionamos
           como punto Chilexpress para que despaches tus envíos y retires las encomiendas que te llegan,
           incluidas las compras de Falabella, que despacha por esta misma empresa.{" "}
-          <strong>La atención Chilexpress es de lunes a viernes, de 08:00 a 20:00</strong>: es el único
-          courier del local que no opera los fines de semana.
+          <strong>La atención Chilexpress es de lunes a viernes, de 10:00 a 19:00</strong>, el mismo
+          horario del minimarket.
         </p>
 
         <p className="mt-4 text-gray-700 leading-relaxed">
@@ -147,8 +147,8 @@ export default function ChilexpressPage() {
           <h2 className="o-h2 text-neutral-900">Horario de colecta</h2>
           <ColectaBlock />
           <p className="text-gray-700 leading-relaxed">
-            A diferencia de los otros couriers, la atención Chilexpress en el local es solo de lunes a
-            viernes entre 08:00 y 20:00. El tiempo de tránsito posterior lo define el servicio que
+            Como los demás couriers, la atención Chilexpress en el local es de lunes a viernes entre
+            10:00 y 19:00. El tiempo de tránsito posterior lo define el servicio que
             hayas contratado en la app de Chilexpress, no el punto de admisión.
           </p>
         </section>

@@ -12,7 +12,7 @@
  */
 
 import { BUSINESS, type ComunaSlug } from "@/lib/seo/business";
-import { SAME_DAY_CUTOFF_HOUR, ventanaPublicable } from "@/lib/delivery-slots";
+import { SAME_DAY_CUTOFF_HOUR, hayServicioFinDeSemana, ventanaPublicable } from "@/lib/delivery-slots";
 
 /** Comunas aledañas: las que publicamos como zona de reparto. */
 export const COMUNAS_CON_DESPACHO: ComunaSlug[] = BUSINESS.comunas.map((c) => c.slug);
@@ -65,7 +65,9 @@ export const RADIO_ZONA_PLANA_KM = 2;
 const VENTANA = ventanaPublicable();
 
 export const ENTREGA = {
-  ventana: `${VENTANA.semana} de lunes a viernes, ${VENTANA.finDeSemana} sábados y domingos`,
+  ventana: hayServicioFinDeSemana(VENTANA)
+    ? `${VENTANA.semana} de lunes a viernes, ${VENTANA.finDeSemana} sábados y domingos`
+    : `${VENTANA.semana} de lunes a viernes`,
   /** Pedidos ingresados antes de esta hora alcanzan a salir el mismo día. */
   corteMismoDia: `${SAME_DAY_CUTOFF_HOUR}:00`,
   resumen:

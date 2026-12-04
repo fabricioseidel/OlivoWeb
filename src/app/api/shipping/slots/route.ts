@@ -35,8 +35,8 @@ export async function GET(request: NextRequest) {
     const nowMin = currentHour * 60 + getMinutes(nowInChile);
     const todayStr = format(nowInChile, "yyyy-MM-dd");
 
-    // Los bloques dependen del día: el local cierra 20:30 entre semana y
-    // 18:00 los fines de semana, así que no son los mismos cuatro siempre.
+    // Los bloques dependen del día: se recortan al horario del local
+    // (L-V 10:00–19:00) y sábado y domingo no hay ninguno.
     const slotsDelDia = esEconomico
       ? slotsEconomicosForDate(requestedDateStr)
       : slotsForDate(requestedDateStr);
