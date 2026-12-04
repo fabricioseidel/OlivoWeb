@@ -5,7 +5,7 @@
  * el texto que publican las landings. Antes había tres versiones distintas del
  * mismo dato: `ENTREGA.ventana` decía "08:00 a 14:00", la API ofrecía cuatro
  * bloques de 09:00 a 21:00, y ninguno de los dos miraba el horario real del
- * local — que cierra 20:30 entre semana y 18:00 los fines de semana.
+ * local — que hoy atiende de lunes a viernes de 10:00 a 19:00.
  *
  * Los bloques se recortan al horario de atención del día: no se puede entregar
  * con el local cerrado, porque no hay quien despache.
@@ -81,9 +81,8 @@ export function openingHoursFor(dateStr: string): { opens: string; closes: strin
 /**
  * Bloques de entrega de una fecha, recortados al horario de atención.
  *
- * Entre semana (07:45–20:30) el último bloque queda 18:00–20:30 en vez de
- * 18:00–21:00. Los fines de semana (10:00–18:00) el primero queda 10:00–12:00
- * y el de la tarde desaparece.
+ * Entre semana (10:00–19:00) el primer bloque queda 10:00–12:00 y el último
+ * 18:00–19:00. Sábado y domingo el local cierra, así que no hay bloques.
  */
 export function slotsForDate(dateStr: string): DeliverySlot[] {
   const horario = openingHoursFor(dateStr);
@@ -150,6 +149,17 @@ export function firstSelectableDate(todayStr: string, currentHour: number, maxDi
     if (slotsForDate(nextStr).length > 0) return nextStr;
   }
   return todayStr;
+}
+
+/**
+ * ¿El tramo de fin de semana de una ventana publicable tiene servicio?
+ *
+ * Las funciones `*Publicable` devuelven "sin despacho", "sin reparto" o
+ * "cerrado" para un día sin horario. Los textos que las usan omiten el fin de
+ * semana en ese caso, en vez de publicar "sábados y domingos sin despacho".
+ */
+export function hayServicioFinDeSemana(v: { finDeSemana: string }): boolean {
+  return !["sin despacho", "sin reparto", "cerrado"].includes(v.finDeSemana);
 }
 
 /** Rango de entrega publicable, derivado de los bloques reales. */

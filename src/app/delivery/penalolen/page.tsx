@@ -4,6 +4,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { BUSINESS } from "@/lib/seo/business";
 import DespachoInfo from "@/components/seo/DespachoInfo";
+import { ENTREGA } from "@/lib/shipping-policy";
 import { Breadcrumbs, QaPlano, WhatsappCta } from "@/components/seo/LocalBlocks";
 
 export const metadata: Metadata = {
@@ -83,8 +84,8 @@ export default function DeliveryPenalolenPage() {
             En Peñalolén la tarifa se calcula por distancia recorrida, sin tope por comuna, porque el
             trayecto es más largo que en Ñuñoa o Macul. Por eso acá el envío gratis pesa más: sobre
             $35.000 de compra no pagas despacho, y a esta distancia esa diferencia es la más grande de
-            toda nuestra cobertura. La entrega es entre las 08:00 y las 14:00, el mismo día si el
-            pedido entra antes de las 08:00 y al día siguiente si entra después.
+            toda nuestra cobertura. La entrega es de {ENTREGA.ventana}, el mismo día si el pedido entra
+            antes de las {ENTREGA.corteMismoDia} y al día siguiente si entra después.
           </p>
         </section>
 

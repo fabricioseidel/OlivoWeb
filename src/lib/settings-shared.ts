@@ -218,7 +218,7 @@ export const FALLBACK_SETTINGS: StoreSettings = {
     tiktok: null,
     youtube: null,
     linkedin: null,
-    whatsapp: "+56933030295",
+    whatsapp: "+56920639745",
     contest: DEFAULT_INSTAGRAM_CONTEST,
   },
   instagramContest: DEFAULT_INSTAGRAM_CONTEST,

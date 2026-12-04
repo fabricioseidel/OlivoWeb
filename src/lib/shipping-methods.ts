@@ -10,6 +10,8 @@
  * que el flash existe.
  */
 
+import { hayServicioFinDeSemana } from "@/lib/delivery-slots";
+
 export type OpcionEnvio = {
   id: string;
   name: string;
@@ -61,7 +63,11 @@ export function armarOpcionesDeEnvio(
       name: "Envío a domicilio (agendado)",
       price: d.agendado.price,
       originalPrice: d.agendado.freeApplied ? d.agendado.rawPrice : undefined,
-      days: `Lo llevamos nosotros: lunes a viernes de ${d.ventanaAgendado.semana}, sábados y domingos de ${d.ventanaAgendado.finDeSemana}. Se agenda desde el día siguiente.`,
+      days: `Lo llevamos nosotros: lunes a viernes de ${d.ventanaAgendado.semana}${
+        hayServicioFinDeSemana(d.ventanaAgendado)
+          ? `, sábados y domingos de ${d.ventanaAgendado.finDeSemana}`
+          : ""
+      }. Se agenda desde el día siguiente.`,
     });
   }
 
@@ -83,7 +89,9 @@ export function avisoFlashNoDisponible(
 ): string | null {
   switch (motivo) {
     case "tienda-cerrada":
-      return `El envío flash está disponible mientras el local está abierto: ${horario.semana} de lunes a viernes y ${horario.finDeSemana} sábados y domingos.`;
+      return hayServicioFinDeSemana(horario)
+        ? `El envío flash está disponible mientras el local está abierto: ${horario.semana} de lunes a viernes y ${horario.finDeSemana} sábados y domingos.`
+        : `El envío flash está disponible mientras el local está abierto: ${horario.semana} de lunes a viernes.`;
     case "sobre-el-tope":
       return "Ahora mismo el envío flash está más caro de lo habitual por alta demanda, así que no lo estamos ofreciendo. Podés agendar tu entrega.";
     case "sin-cobertura":

@@ -15,7 +15,7 @@ import {
 export const metadata: Metadata = {
   title: "Tienda en Ñuñoa | Olivo Market — Av. José Pedro Alessandri",
   description:
-    "Visita Olivo Market en Av. José Pedro Alessandri 2010, Local A, Ñuñoa. Minimarket completo y punto de envíos, con horario, cómo llegar y mapa. Atención presencial todos los días.",
+    "Visita Olivo Market en Av. José Pedro Alessandri 2010, Local A, Ñuñoa. Minimarket completo y punto de envíos, con horario, cómo llegar y mapa. Atención presencial de lunes a viernes de 10:00 a 19:00.",
   alternates: { canonical: "/tienda-nunoa" },
   openGraph: {
     locale: "es_CL",
@@ -40,7 +40,7 @@ const QA = [
   {
     pregunta: "¿Está abierto ahora?",
     respuesta:
-      "Atendemos de lunes a viernes de 07:45 a 20:30, y sábado y domingo de 10:00 a 18:00.",
+      "Atendemos de lunes a viernes de 10:00 a 19:00. Sábado y domingo el local está cerrado.",
   },
   {
     pregunta: "¿Hay un minimarket venezolano cerca de mí en Ñuñoa?",

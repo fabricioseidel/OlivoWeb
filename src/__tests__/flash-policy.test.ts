@@ -131,18 +131,17 @@ describe("la segunda cotización, antes de cobrar", () => {
 });
 
 describe("tienda abierta (regla 3)", () => {
-  it("entre semana abre 07:45 y cierra 20:30", () => {
-    expect(tiendaAbierta(LUNES, min(7, 44))).toBe(false);
-    expect(tiendaAbierta(LUNES, min(7, 45))).toBe(true);
-    expect(tiendaAbierta(LUNES, min(20, 29))).toBe(true);
+  it("entre semana abre 10:00 y cierra 19:00", () => {
+    expect(tiendaAbierta(LUNES, min(9, 59))).toBe(false);
+    expect(tiendaAbierta(LUNES, min(10))).toBe(true);
+    expect(tiendaAbierta(LUNES, min(18, 59))).toBe(true);
     // Justo al cierre ya no: no alcanza a entregarle el paquete al repartidor.
-    expect(tiendaAbierta(LUNES, min(20, 30))).toBe(false);
+    expect(tiendaAbierta(LUNES, min(19))).toBe(false);
   });
 
-  it("el fin de semana el horario es más corto", () => {
-    expect(tiendaAbierta(SABADO, min(9))).toBe(false);
-    expect(tiendaAbierta(SABADO, min(10))).toBe(true);
-    expect(tiendaAbierta(SABADO, min(18))).toBe(false);
+  it("sábado y domingo el local está cerrado todo el día", () => {
+    expect(tiendaAbierta(SABADO, min(10))).toBe(false);
+    expect(tiendaAbierta(SABADO, min(15))).toBe(false);
   });
 
   it("de madrugada nunca está abierta", () => {
@@ -188,12 +187,12 @@ describe("el horario que se le publica al cliente", () => {
     // otra, que es justo lo que hace que alguien pruebe y no entienda nada.
     const { horarioDeAtencionPublicable, tiendaAbierta } = await import("@/lib/delivery-slots");
     const h = horarioDeAtencionPublicable();
-    expect(h.semana).toBe("de 07:45 a 20:30");
-    expect(h.finDeSemana).toBe("de 10:00 a 18:00");
+    expect(h.semana).toBe("de 10:00 a 19:00");
+    expect(h.finDeSemana).toBe("cerrado");
 
     // Y el borde que publica es el borde que aplica.
-    expect(tiendaAbierta("2024-01-01", 20 * 60 + 29)).toBe(true);
-    expect(tiendaAbierta("2024-01-01", 20 * 60 + 30)).toBe(false);
+    expect(tiendaAbierta("2024-01-01", 18 * 60 + 59)).toBe(true);
+    expect(tiendaAbierta("2024-01-01", 19 * 60)).toBe(false);
   });
 });
 

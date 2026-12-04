@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "Correos de Chile en Ñuñoa | Envío y Retiro",
   description:
-    "Punto de Correos de Chile en Ñuñoa: retiro (pickup) y envío de encomiendas preetiquetadas en Av. José Pedro Alessandri 2010. Atención de lunes a domingo, sin fila de sucursal y por orden de llegada.",
+    "Punto de Correos de Chile en Ñuñoa: retiro (pickup) y envío de encomiendas preetiquetadas en Av. José Pedro Alessandri 2010. Atención de lunes a viernes de 10:00 a 19:00, sin fila de sucursal y por orden de llegada.",
   alternates: { canonical: "/punto-de-envio/correos-de-chile" },
   openGraph: {
     locale: "es_CL",
@@ -67,9 +67,9 @@ const QA = [
       "El envío generado y pagado en Correos de Chile, con la etiqueta pegada en el paquete.",
   },
   {
-    pregunta: "¿Atienden domingo?",
+    pregunta: "¿Atienden el fin de semana?",
     respuesta:
-      "Sí, sábado y domingo de 10:00 a 18:00, aunque la colecta del courier ocurre de lunes a viernes.",
+      "No. Atendemos de lunes a viernes de 10:00 a 19:00; sábado y domingo el local está cerrado.",
   },
 ];
 
@@ -132,9 +132,9 @@ export default function CorreosDeChilePage() {
           <h2 className="o-h2 text-neutral-900">Horario de colecta</h2>
           <ColectaBlock />
           <p className="text-gray-700 leading-relaxed">
-            Recibimos encomiendas todos los días en el horario del minimarket, pero la colecta de
-            Correos de Chile ocurre de lunes a viernes: lo que dejes el sábado o el domingo sale el
-            lunes. El plazo de entrega lo define el servicio contratado en Correos de Chile.
+            Recibimos encomiendas en el horario del minimarket, de lunes a viernes de 10:00 a 19:00.
+            La colecta de Correos de Chile pasa antes de las 16:00: lo que dejes después sale el día
+            hábil siguiente. El plazo de entrega lo define el servicio contratado en Correos de Chile.
           </p>
         </section>
 
