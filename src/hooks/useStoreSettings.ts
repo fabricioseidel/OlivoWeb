@@ -43,7 +43,7 @@ async function _fetchOnce(): Promise<StoreSettings> {
 }
 
 export const DEFAULT_SETTINGS: StoreSettings = {
-  storeName: "OLIVOMARKET",
+  storeName: "Olivo Market",
   storeEmail: "contacto@olivomarket.cl",
   storePhone: WHATSAPP_PHONE,
   currency: "CLP",
@@ -75,7 +75,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
     mercadoPago: false,
     crypto: false,
   },
-  emailFromName: "OLIVOMARKET",
+  emailFromName: "Olivo Market",
   emailFromAddress: "noreply@olivomarket.cl",
   // Igual que en el servidor: si no se pudo leer la configuración, la tienda
   // se muestra en vitrina. El servidor rechaza el pedido de todos modos, así

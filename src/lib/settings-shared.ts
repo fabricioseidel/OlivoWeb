@@ -164,7 +164,7 @@ export type StoreSettings = {
 
 // Valores por defecto cuando aún no existe la fila de settings
 export const FALLBACK_SETTINGS: StoreSettings = {
-  storeName: "OLIVOMARKET",
+  storeName: "Olivo Market",
   currency: "CLP",
   language: "es",
   timezone: "America/Santiago",
@@ -203,7 +203,7 @@ export const FALLBACK_SETTINGS: StoreSettings = {
     crypto: false,
   },
   paymentTestMode: true,
-  emailFromName: "OLIVOMARKET",
+  emailFromName: "Olivo Market",
   emailFromAddress: "noreply@olivomarket.cl",
   // El texto anterior ("Sabor que te conecta con casa" / "Llevamos lo mejor de
   // Venezuela...") describía el 1,7% del catálogo. Encabeza lo que la tienda

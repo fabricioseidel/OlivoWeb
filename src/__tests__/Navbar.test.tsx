@@ -24,11 +24,11 @@ describe('Navbar', () => {
     );
   expect(screen.getByRole('navigation')).toBeInTheDocument();
   // Navbar may render the brand as an image (logo) or text; accept either.
-  const hasText = screen.queryByText(/OLIVOMARKET/i);
+  const hasText = screen.queryByText(/Olivo Market/i);
   if (hasText) {
     expect(hasText).toBeInTheDocument();
   } else {
-    expect(screen.getByAltText(/OLIVOMARKET/i)).toBeInTheDocument();
+    expect(screen.getByAltText(/Olivo Market/i)).toBeInTheDocument();
   }
   });
 });
