@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useStoreSettings } from "@/hooks/useStoreSettings";
@@ -10,10 +10,11 @@ import ProductCard from "@/components/ProductCard";
 import CategoryCard from "@/components/CategoryCard";
 import NewsletterWidget from "@/components/NewsletterWidget";
 import AvisoConcursoInstagram from "@/components/AvisoConcursoInstagram";
+import Inauguracion from "@/components/Inauguracion";
 import { useCategories } from "@/hooks/useCategories";
 import { DEFAULT_BLOCKS, type PageBlock } from "@/lib/page-blocks";
 import { BUSINESS } from "@/lib/seo/business";
-import { VITRINA_FORZADA } from "@/lib/store-status";
+import { vitrinaForzada } from "@/lib/store-status";
 import { useSiteCopy } from "@/hooks/useSiteCopy";
 import {
   RUTA_FIESTAS_PATRIAS,
@@ -85,8 +86,8 @@ export default function HomeClient({ initialBlocks = null }: { initialBlocks?: P
         switch (block.type) {
           case "hero":
             return (
+              <Fragment key={block.id}>
               <HeroBlock
-                key={block.id}
                 block={block}
                 fallbackTitle={storeSettings?.heroTitle}
                 fallbackDescription={storeSettings?.heroDescription}
@@ -95,6 +96,8 @@ export default function HomeClient({ initialBlocks = null }: { initialBlocks?: P
                 categories={categories}
                 categoriesLoading={categoriesLoading}
               />
+              <Inauguracion />
+              </Fragment>
             );
           case "features":
             return <FeaturesBlock key={block.id} />;
@@ -224,7 +227,7 @@ function HeroBlock({
 }) {
   const router = useRouter();
   const { t } = useSiteCopy();
-  const vitrina = VITRINA_FORZADA || Boolean(storeSettings?.previewMode);
+  const vitrina = vitrinaForzada() || Boolean(storeSettings?.previewMode);
   const [heroQuery, setHeroQuery] = useState("");
 
   const submitHeroSearch = (e: React.FormEvent) => {
@@ -483,7 +486,7 @@ function FeaturesBlock() {
   const { settings } = useStoreSettings();
   // En vitrina la web no despacha ni cobra: prometer "envío en 24-48h" y
   // "pago seguro" describe una tienda que hoy no existe. Se muestra lo que sí.
-  const items = VITRINA_FORZADA || settings?.previewMode
+  const items = vitrinaForzada() || settings?.previewMode
     ? [
         { icon: MessageCircle, text: "Pedidos por WhatsApp" },
         { icon: Store,         text: "Retiro en el local" },

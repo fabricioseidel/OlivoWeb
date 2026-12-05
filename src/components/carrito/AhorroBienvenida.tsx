@@ -96,7 +96,7 @@ export default function AhorroBienvenida({
           <span>
             <span className="font-semibold">{BIENVENIDA_COPY.titulo}.</span>{" "}
             <Link href="/registro" className="o-focus rounded underline underline-offset-2">
-              Creá tu cuenta
+              Crea tu cuenta
             </Link>{" "}
             y se aplica solo al pagar.
           </span>
@@ -131,12 +131,12 @@ export default function AhorroBienvenida({
         <span>
           {falta > 0 ? (
             <>
-              Agregá <span className="font-semibold">{clp(falta)}</span> más y tu cupón de
+              Agrega <span className="font-semibold">{clp(falta)}</span> más y tu cupón de
               bienvenida te descuenta un {BIENVENIDA.porcentaje}%.
             </>
           ) : (
             <>
-              Tenés tu cupón de {BIENVENIDA.porcentaje}% guardado. No se aplica acá porque tu
+              Tienes tu cupón de {BIENVENIDA.porcentaje}% guardado. No se aplica acá porque tu
               carrito ya está todo en oferta.
             </>
           )}

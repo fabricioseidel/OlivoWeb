@@ -64,5 +64,5 @@ export const BIENVENIDA_COPY = {
     `No se acumula con productos en oferta.`,
   /** Para la barra de arriba, donde el espacio es poco. */
   barraSinCuenta: `${BIENVENIDA.porcentaje}% de descuento en tu primera compra`,
-  barraConCupon: `Tenés ${BIENVENIDA.porcentaje}% esperándote — se aplica solo al pagar`,
+  barraConCupon: `Tienes ${BIENVENIDA.porcentaje}% esperándote — se aplica solo al pagar`,
 } as const;

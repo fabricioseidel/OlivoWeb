@@ -11,7 +11,7 @@ import { useProducts } from "@/contexts/ProductContext";
 import { useStoreSettings } from "@/hooks/useStoreSettings";
 import { whatsappLink, cartInquiryMessage, pickupOrderMessage } from "@/utils/whatsapp";
 import { WHATSAPP_PHONE } from "@/config/constants";
-import { VITRINA_FORZADA } from "@/lib/store-status";
+import { vitrinaForzada } from "@/lib/store-status";
 import { useSiteCopy } from "@/hooks/useSiteCopy";
 import { enTemporadaDieciochera, RUTA_FIESTAS_PATRIAS } from "@/lib/fiestas-patrias";
 import BanderaChile from "@/components/fiestas/BanderaChile";
@@ -72,8 +72,8 @@ export default function CartPage() {
 
   const itemCount = cartItems.reduce((n, i) => n + i.quantity, 0);
   // Web en vitrina: no hay checkout, el pedido se manda por WhatsApp.
-  // VITRINA_FORZADA se conoce al compilar: así el primer render ya es el correcto.
-  const vitrina = VITRINA_FORZADA || Boolean(settings?.previewMode);
+  // vitrinaForzada() no espera a la configuración: así el primer render ya es el correcto.
+  const vitrina = vitrinaForzada() || Boolean(settings?.previewMode);
 
   if (cartItems.length === 0) {
     return (

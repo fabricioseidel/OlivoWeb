@@ -222,7 +222,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
             ? "warning"
             : "success";
           if (messages.length > 2) {
-            showToast("Actualizamos tu carrito: revisá los precios y las cantidades antes de pagar.", tono);
+            showToast("Actualizamos tu carrito: revisa los precios y las cantidades antes de pagar.", tono);
           } else {
             messages.forEach(m => showToast(m, tono));
           }

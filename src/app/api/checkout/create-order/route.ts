@@ -31,6 +31,8 @@ import { getClientIp } from "@/lib/rate-limit";
 import { limiteGlobal } from "@/server/limite-intentos";
 import { assertOrdersEnabled } from '@/server/store-status.service';
 import { PREVIEW_HTTP_STATUS } from '@/lib/store-status';
+import { auditLog } from '@/server/audit.service';
+import { despacharPedidoFlash } from '@/server/entrega-flash.service';
 import {
   bloqueadosParaVenta,
   mensajeBloqueo,
@@ -824,14 +826,38 @@ export async function POST(request: NextRequest) {
     // cubran todo, la preferencia lanzaba y la orden quedaba creada, con el
     // stock ya descontado y sin ninguna forma de pagarse.
     if (serverTotal <= 0) {
-      await revertirOrden();
-      return NextResponse.json(
-        {
-          error:
-            'El total quedó en $0 y el pago no se puede procesar. Quita parte del descuento o agrega un producto.',
-        },
-        { status: 400 }
-      );
+      // Un premio o gift card que cubre el pedido completo: no hay nada que
+      // cobrar, así que el pedido nace pagado (con el cupón) y pasa directo a
+      // preparación. Todo lo que llevó a este total lo calculó el servidor:
+      // precios de la base, envío y cupón validado más arriba.
+      if (couponDiscount + pointsDiscount <= 0) {
+        await revertirOrden();
+        return NextResponse.json({ error: 'El total del pedido no es válido.' }, { status: 400 });
+      }
+      const { error: errPagado } = await supabaseServer
+        .from('orders')
+        .update({
+          payment_status: 'paid',
+          payment_method: 'cupon',
+          status: 'processing',
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', order.id);
+      if (errPagado) {
+        await revertirOrden();
+        return NextResponse.json({ error: 'No pudimos registrar el pedido. Intenta de nuevo.' }, { status: 500 });
+      }
+      await auditLog({
+        action: 'ORDER_PAID',
+        entity: 'orders',
+        entityId: String(order.id),
+        actor: 'cupon',
+        details: { couponCode: couponCode || null, descuento: couponDiscount + pointsDiscount, cobrado: 0 },
+      });
+      if (shippingMethod === 'flash') {
+        await despacharPedidoFlash({ ...order, id: order.id }, 'cupon');
+      }
+      return NextResponse.json({ success: true, orderId: order.id, initPoint: null, pagadoConCupon: true });
     }
 
     if (paymentMethod === 'mercadopago') {
