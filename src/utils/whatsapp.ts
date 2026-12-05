@@ -110,6 +110,40 @@ export function productInquiryMessage(
   ].join("\n");
 }
 
+/**
+ * Pedido para retirar en el local, enviado por WhatsApp.
+ *
+ * Es el camino de compra mientras la web está en vitrina: el cliente arma el
+ * pedido en la web y lo manda por WhatsApp; el local confirma disponibilidad y
+ * forma de pago. Dice "referencial" porque el precio final lo confirma el
+ * local (stock, productos por peso).
+ */
+export function pickupOrderMessage(items: LineItem[], total: number): string {
+  if (items.length === 0) {
+    return "Hola! Quiero hacer un pedido en Olivo Market para retirar en el local.";
+  }
+  return [
+    "Hola! Quiero hacer este pedido en Olivo Market:",
+    "",
+    itemLines(items),
+    "",
+    `Total referencial: ${clp(total)}`,
+    "",
+    "¿Me confirman si está disponible?",
+  ].join("\n");
+}
+
+/** Pedido de un solo producto desde su ficha, mientras la web está en vitrina. */
+export function productPickupOrderMessage(
+  product: { name: string; price: number },
+  quantity = 1
+): string {
+  return pickupOrderMessage(
+    [{ name: product.name, quantity, price: product.price }],
+    product.price * quantity
+  );
+}
+
 // ── Compatibilidad con los llamados existentes ─────────────────────────────
 
 /** Enlace con el resumen del carrito. `phone` incluye código de país. */

@@ -4,6 +4,7 @@ import { useStoreSettings } from "@/hooks/useStoreSettings";
 import {
   PREVIEW_DEFAULT_MESSAGE,
   PREVIEW_DEFAULT_TITLE,
+  VITRINA_FORZADA,
 } from "@/lib/store-status";
 
 /**
@@ -27,7 +28,9 @@ export default function PreviewBanner() {
       className="bg-amber-50 border-b border-amber-200 px-4 py-2.5 text-center"
     >
       <p className="mx-auto max-w-3xl text-sm leading-relaxed text-amber-900">
-        <span className="font-semibold">{PREVIEW_DEFAULT_TITLE}.</span>{" "}
+        <span className="font-semibold">
+          {VITRINA_FORZADA ? "Pedidos por WhatsApp" : PREVIEW_DEFAULT_TITLE}.
+        </span>{" "}
         {mensaje}
       </p>
     </div>

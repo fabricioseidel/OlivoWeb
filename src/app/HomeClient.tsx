@@ -13,6 +13,7 @@ import AvisoConcursoInstagram from "@/components/AvisoConcursoInstagram";
 import { useCategories } from "@/hooks/useCategories";
 import { DEFAULT_BLOCKS, type PageBlock } from "@/lib/page-blocks";
 import { BUSINESS } from "@/lib/seo/business";
+import { VITRINA_FORZADA } from "@/lib/store-status";
 import { useSiteCopy } from "@/hooks/useSiteCopy";
 import {
   RUTA_FIESTAS_PATRIAS,
@@ -35,6 +36,9 @@ import {
   Tag,
   Flame,
   Zap,
+  MessageCircle,
+  Store,
+  Package,
 } from "lucide-react";
 
 export default function HomeClient({ initialBlocks = null }: { initialBlocks?: PageBlock[] | null }) {
@@ -213,13 +217,14 @@ function HeroBlock({
   block: PageBlock;
   fallbackTitle?: string;
   fallbackDescription?: string;
-  storeSettings?: { appearance?: { bannerUrl?: string | null } } | null;
+  storeSettings?: { appearance?: { bannerUrl?: string | null }; previewMode?: boolean } | null;
   showCategoriesBar?: boolean;
   categories: any[];
   categoriesLoading: boolean;
 }) {
   const router = useRouter();
   const { t } = useSiteCopy();
+  const vitrina = VITRINA_FORZADA || Boolean(storeSettings?.previewMode);
   const [heroQuery, setHeroQuery] = useState("");
 
   const submitHeroSearch = (e: React.FormEvent) => {
@@ -430,20 +435,41 @@ function HeroBlock({
                 <p className="text-amber-200/70 text-xs mt-1">en productos seleccionados</p>
               </Link>
             )}
-            <div className="bg-white/10 border border-white/15 rounded-2xl p-4 flex items-center gap-3">
-              <Truck className="w-8 h-8 text-brand-400 shrink-0" />
-              <div>
-                <p className="text-sm font-semibold leading-snug text-white">Envío rápido</p>
-                <p className="text-brand-300 text-xs">Llega en 24-48h</p>
-              </div>
-            </div>
-            <div className="bg-white/10 border border-white/15 rounded-2xl p-4 flex items-center gap-3">
-              <BadgeCheck className="w-8 h-8 text-brand-400 shrink-0" />
-              <div>
-                <p className="text-sm font-semibold leading-snug text-white">Compra protegida</p>
-                <p className="text-brand-300 text-xs">Calidad asegurada</p>
-              </div>
-            </div>
+            {vitrina ? (
+              <>
+                <div className="bg-white/10 border border-white/15 rounded-2xl p-4 flex items-center gap-3">
+                  <MessageCircle className="w-8 h-8 text-brand-400 shrink-0" />
+                  <div>
+                    <p className="text-sm font-semibold leading-snug text-white">Pide por WhatsApp</p>
+                    <p className="text-brand-300 text-xs">Lo retiras en el local</p>
+                  </div>
+                </div>
+                <div className="bg-white/10 border border-white/15 rounded-2xl p-4 flex items-center gap-3">
+                  <Package className="w-8 h-8 text-brand-400 shrink-0" />
+                  <div>
+                    <p className="text-sm font-semibold leading-snug text-white">Punto de envíos</p>
+                    <p className="text-brand-300 text-xs">MercadoLibre · Bluexpress</p>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="bg-white/10 border border-white/15 rounded-2xl p-4 flex items-center gap-3">
+                  <Truck className="w-8 h-8 text-brand-400 shrink-0" />
+                  <div>
+                    <p className="text-sm font-semibold leading-snug text-white">Envío rápido</p>
+                    <p className="text-brand-300 text-xs">Llega en 24-48h</p>
+                  </div>
+                </div>
+                <div className="bg-white/10 border border-white/15 rounded-2xl p-4 flex items-center gap-3">
+                  <BadgeCheck className="w-8 h-8 text-brand-400 shrink-0" />
+                  <div>
+                    <p className="text-sm font-semibold leading-snug text-white">Compra protegida</p>
+                    <p className="text-brand-300 text-xs">Calidad asegurada</p>
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </section>
@@ -454,14 +480,24 @@ function HeroBlock({
 }
 
 function FeaturesBlock() {
+  const { settings } = useStoreSettings();
+  // En vitrina la web no despacha ni cobra: prometer "envío en 24-48h" y
+  // "pago seguro" describe una tienda que hoy no existe. Se muestra lo que sí.
+  const items = VITRINA_FORZADA || settings?.previewMode
+    ? [
+        { icon: MessageCircle, text: "Pedidos por WhatsApp" },
+        { icon: Store,         text: "Retiro en el local" },
+        { icon: Package,       text: "Punto MercadoLibre y Bluexpress" },
+      ]
+    : [
+        { icon: Truck,      text: "Envío en 24-48h" },
+        { icon: BadgeCheck, text: "Calidad garantizada" },
+        { icon: Shield,     text: "Pago 100% seguro" },
+      ];
   return (
     <section className="bg-brand-900">
       <div className="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap justify-center sm:justify-between gap-y-2 divide-x divide-white/10">
-        {[
-          { icon: Truck,      text: "Envío en 24-48h" },
-          { icon: BadgeCheck, text: "Calidad garantizada" },
-          { icon: Shield,     text: "Pago 100% seguro" },
-        ].map(({ icon: Icon, text }) => (
+        {items.map(({ icon: Icon, text }) => (
           <div key={text} className="flex items-center gap-2 px-4 sm:px-8">
             <Icon className="w-4 h-4 text-brand-400 shrink-0" />
             <span className="whitespace-nowrap text-sm text-brand-100/80">{text}</span>
@@ -479,7 +515,7 @@ function BannerBlock({ block }: { block: PageBlock }) {
         <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-orange-600/40 to-transparent" />
         
         <p className="o-h1 text-white">
-          {block.title || "Descuentos hasta 40% OFF"}
+          {block.title || "Ofertas de la semana"}
         </p>
         {block.description && (
           <p className="text-white/70 text-sm mt-2">{block.description}</p>

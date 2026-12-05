@@ -94,7 +94,7 @@ export const DEFAULT_BLOCKS: PageBlock[] = [
     id: 'b6',
     type: 'banner',
     enabled: true,
-    title: 'Descuentos hasta 40% OFF',
+    title: 'Ofertas de la semana',
     description: 'En productos seleccionados de toda la tienda',
     buttonText: 'Ver ofertas',
     buttonLink: '/ofertas',
