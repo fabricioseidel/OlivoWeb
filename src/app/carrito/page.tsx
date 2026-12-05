@@ -9,7 +9,8 @@ import ImageWithFallback from "@/components/ui/ImageWithFallback";
 import { useCart } from "@/contexts/CartContext";
 import { useProducts } from "@/contexts/ProductContext";
 import { useStoreSettings } from "@/hooks/useStoreSettings";
-import { whatsappLink, cartInquiryMessage } from "@/utils/whatsapp";
+import { whatsappLink, cartInquiryMessage, pickupOrderMessage } from "@/utils/whatsapp";
+import { WHATSAPP_PHONE } from "@/config/constants";
 import { useSiteCopy } from "@/hooks/useSiteCopy";
 import { enTemporadaDieciochera, RUTA_FIESTAS_PATRIAS } from "@/lib/fiestas-patrias";
 import BanderaChile from "@/components/fiestas/BanderaChile";
@@ -68,6 +69,8 @@ export default function CartPage() {
     : 0;
 
   const itemCount = cartItems.reduce((n, i) => n + i.quantity, 0);
+  // Web en vitrina: no hay checkout, el pedido se manda por WhatsApp.
+  const vitrina = Boolean(settings?.previewMode);
 
   if (cartItems.length === 0) {
     return (
@@ -227,7 +230,7 @@ export default function CartPage() {
         {/* ── Resumen ── */}
         <div className="lg:col-span-1">
           <div className="o-card sticky top-24 p-6">
-            {showFreeShippingMeter && (
+            {!vitrina && showFreeShippingMeter && (
               <div className="mb-6 rounded-xl bg-brand-50 p-4">
                 {reachedFreeShipping ? (
                   <>
@@ -273,7 +276,7 @@ export default function CartPage() {
             {/* El ahorro del cupón se muestra acá y no sólo en el checkout: la
                 decisión de comprar se toma mirando este resumen. El monto lo
                 calcula el servidor, con la misma ruta que el checkout. */}
-            <AhorroBienvenida cartItems={cartItems} subtotal={subtotal} />
+            {!vitrina && <AhorroBienvenida cartItems={cartItems} subtotal={subtotal} />}
 
             <dl className="space-y-3 border-b border-neutral-100 pb-4">
               <div className="flex items-baseline justify-between gap-3">
@@ -281,11 +284,13 @@ export default function CartPage() {
                 <dd className="tabular text-[15px] font-medium text-neutral-900">{clp(subtotal)}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-3">
-                <dt className="o-body text-neutral-600">Envío</dt>
+                <dt className="o-body text-neutral-600">{vitrina ? "Entrega" : "Envío"}</dt>
                 {/* Sin dirección no hay costo exacto (depende de la distancia),
                     pero el cliente quiere saber de qué orden es antes de pagar. */}
                 <dd className="o-caption text-right text-neutral-500">
-                  {despachoDesde > 0 ? (
+                  {vitrina ? (
+                    "Retiro en el local"
+                  ) : despachoDesde > 0 ? (
                     <>Retiro gratis · despacho desde {clp(despachoDesde)}</>
                   ) : (
                     "Se calcula al pagar"
@@ -299,17 +304,42 @@ export default function CartPage() {
               <span className="tabular text-2xl font-bold text-neutral-900">{clp(total)}</span>
             </div>
 
-            <Link href="/checkout" className="block">
-              <Button fullWidth size="lg" className="h-13 text-base">
-                {t("cart.checkoutCta")}
-              </Button>
-            </Link>
+            {vitrina ? (
+              <>
+                {/* En vitrina la web no cobra: el pedido sale por WhatsApp con
+                    el detalle ya escrito, y el local confirma disponibilidad y
+                    forma de pago. Mandar al checkout solo lleva a un 503. */}
+                <a
+                  href={whatsappLink(
+                    settings?.storePhone || WHATSAPP_PHONE,
+                    pickupOrderMessage(cartItems, total)
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="o-focus flex h-13 w-full items-center justify-center rounded-xl bg-brand-boton text-base font-semibold text-brand-contraste transition-colors hover:bg-brand-700"
+                >
+                  Enviar pedido por WhatsApp
+                </a>
+                <p className="o-caption mt-3 text-center text-neutral-500">
+                  Te confirmamos disponibilidad y forma de pago. Lo retiras en Av. José Pedro
+                  Alessandri 2010, Local A, de lunes a viernes de 10:00 a 19:00.
+                </p>
+              </>
+            ) : (
+              <>
+                <Link href="/checkout" className="block">
+                  <Button fullWidth size="lg" className="h-13 text-base">
+                    {t("cart.checkoutCta")}
+                  </Button>
+                </Link>
 
-            <p className="o-caption mt-3 text-center text-neutral-400">
-              {t("cart.shippingNote")}
-            </p>
+                <p className="o-caption mt-3 text-center text-neutral-400">
+                  {t("cart.shippingNote")}
+                </p>
+              </>
+            )}
 
-            {settings?.storePhone && (
+            {!vitrina && settings?.storePhone && (
               <a
                 href={whatsappLink(settings.storePhone, cartInquiryMessage(cartItems, total))}
                 target="_blank"

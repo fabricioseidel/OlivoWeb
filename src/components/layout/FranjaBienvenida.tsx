@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { GiftIcon } from "@heroicons/react/24/outline";
 import { BIENVENIDA_COPY } from "@/lib/bienvenida";
+import { useStoreSettings } from "@/hooks/useStoreSettings";
 
 /**
  * La franja que le cuenta al visitante que existe el descuento de bienvenida.
@@ -31,6 +32,7 @@ const CERRADA_KEY = "olivo-franja-bienvenida-cerrada";
 
 export default function FranjaBienvenida() {
   const { status } = useSession();
+  const { settings } = useStoreSettings();
   const [cerrada, setCerrada] = useState(true); // cerrada hasta saber: no parpadea
   const [tieneCupon, setTieneCupon] = useState<boolean | null>(null);
 
@@ -73,6 +75,9 @@ export default function FranjaBienvenida() {
     }
   };
 
+  // En vitrina no hay checkout donde usar el cupón: ofrecerlo es prometer un
+  // descuento que nadie puede cobrar.
+  if (settings?.previewMode !== false) return null;
   if (cerrada || status === "loading") return null;
   // Con sesión sólo se muestra si de verdad tiene un cupón esperando.
   if (status === "authenticated" && tieneCupon !== true) return null;

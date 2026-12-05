@@ -3,14 +3,14 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import ImageWithFallback from '@/components/ui/ImageWithFallback';
-import { ArrowLeftIcon, MinusIcon, PlusIcon, ChatBubbleLeftRightIcon } from "@heroicons/react/24/outline";
+import { ArrowLeftIcon, MinusIcon, PlusIcon, ChatBubbleLeftRightIcon, ShoppingBagIcon } from "@heroicons/react/24/outline";
 import { X } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/contexts/ToastContext";
 import { useProducts, Product } from "@/contexts/ProductContext";
 import { useStoreSettings } from "@/hooks/useStoreSettings";
 import { isProductVisible } from "@/services/products";
-import { buildSingleProductLink } from "@/utils/whatsapp";
+import { buildSingleProductLink, productPickupOrderMessage, whatsappLink } from "@/utils/whatsapp";
 import { WHATSAPP_PHONE } from "@/config/constants";
 import ProductCard from "@/components/ProductCard";
 import { enTemporadaDieciochera, esProductoDieciochero } from "@/lib/fiestas-patrias";
@@ -133,6 +133,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
   const outOfStock = product.stock <= 0;
   const lowStock = product.stock > 0 && product.stock <= 5;
   const isBundle = Boolean(activeBundleConfig?.isBundle);
+  const vitrina = Boolean(settings?.previewMode);
 
   const handleAddToCart = () => {
     if (isBundle && !isPackValid) {
@@ -160,11 +161,12 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
     const optionsText = isBundle && packOptions.length > 0
       ? ` (${packOptions.map(o => `${o.groupTitle}: ${o.selection}`).join(', ')})`
       : '';
-    const link = buildSingleProductLink(
-      phone,
-      { name: `${product.name}${optionsText}`, price: effectivePrice },
-      quantity
-    );
+    const item = { name: `${product.name}${optionsText}`, price: effectivePrice };
+    // En vitrina la web no cobra: el botón pasa a ser el pedido mismo, para
+    // retirar en el local. Con la tienda abierta sigue siendo una consulta.
+    const link = vitrina
+      ? whatsappLink(phone, productPickupOrderMessage(item, quantity))
+      : buildSingleProductLink(phone, item, quantity);
     window.open(link, '_blank');
   };
 
@@ -341,27 +343,59 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                   </button>
                 </div>
 
-                <button
-                  onClick={handleAddToCart}
-                  disabled={outOfStock || (isBundle && !isPackValid)}
-                  className="o-focus h-13 flex-1 rounded-xl bg-brand-boton text-base font-semibold text-brand-contraste transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:text-neutral-500"
-                >
-                  {outOfStock 
-                    ? 'Sin stock' 
-                    : isBundle && !isPackValid 
-                    ? 'Completa las opciones del pack' 
-                    : 'Agregar al carrito'}
-                </button>
+                {vitrina ? (
+                  <button
+                    onClick={handleWhatsApp}
+                    disabled={isBundle && !isPackValid}
+                    className="o-focus inline-flex h-13 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-boton text-base font-semibold text-brand-contraste transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:text-neutral-500"
+                  >
+                    <ChatBubbleLeftRightIcon className="size-5" />
+                    {isBundle && !isPackValid
+                      ? 'Completa las opciones del pack'
+                      : outOfStock
+                      ? 'Preguntar por WhatsApp'
+                      : 'Pedir por WhatsApp'}
+                  </button>
+                ) : (
+                  <button
+                    onClick={handleAddToCart}
+                    disabled={outOfStock || (isBundle && !isPackValid)}
+                    className="o-focus h-13 flex-1 rounded-xl bg-brand-boton text-base font-semibold text-brand-contraste transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:text-neutral-500"
+                  >
+                    {outOfStock
+                      ? 'Sin stock'
+                      : isBundle && !isPackValid
+                      ? 'Completa las opciones del pack'
+                      : 'Agregar al carrito'}
+                  </button>
+                )}
               </div>
 
+              {vitrina && (
+                <p className="mt-3 text-sm text-neutral-500">
+                  Te confirmamos por WhatsApp y lo retiras en el local, de lunes a viernes de 10:00 a 19:00.
+                </p>
+              )}
+
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-100 pt-4">
-                <button
-                  onClick={handleWhatsApp}
-                  className="o-focus inline-flex items-center gap-2 rounded-lg text-sm font-medium text-neutral-700 transition-colors hover:text-brand-700"
-                >
-                  <ChatBubbleLeftRightIcon className="size-4" />
-                  Consultar por WhatsApp
-                </button>
+                {vitrina ? (
+                  <button
+                    onClick={handleAddToCart}
+                    disabled={outOfStock || (isBundle && !isPackValid)}
+                    className="o-focus inline-flex items-center gap-2 rounded-lg text-sm font-medium text-neutral-700 transition-colors hover:text-brand-700 disabled:cursor-not-allowed disabled:text-neutral-400"
+                  >
+                    <ShoppingBagIcon className="size-4" />
+                    Agregar al carrito para pedir varios
+                  </button>
+                ) : (
+                  <button
+                    onClick={handleWhatsApp}
+                    className="o-focus inline-flex items-center gap-2 rounded-lg text-sm font-medium text-neutral-700 transition-colors hover:text-brand-700"
+                  >
+                    <ChatBubbleLeftRightIcon className="size-4" />
+                    Consultar por WhatsApp
+                  </button>
+                )}
                 <p className={`text-sm ${outOfStock ? "text-red-600" : "text-neutral-500"}`}>
                   {outOfStock
                     ? "No disponible"

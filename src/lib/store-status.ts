@@ -69,5 +69,5 @@ export function toStoreStatus(input: {
 export const VITRINA_FORZADA = process.env.NEXT_PUBLIC_VITRINA_FORZADA !== "0";
 
 export const VITRINA_FORZADA_MENSAJE =
-  "Estamos actualizando nuestra tienda online. Puedes mirar el catálogo, pero por ahora " +
-  "no tomamos pedidos por la web. Te esperamos en el local.";
+  "Por ahora no cobramos en la web: arma tu pedido y envíalo por WhatsApp. " +
+  "Te confirmamos y lo retiras en el local.";
