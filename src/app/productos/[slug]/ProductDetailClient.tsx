@@ -13,6 +13,7 @@ import { isProductVisible } from "@/services/products";
 import { buildSingleProductLink, productPickupOrderMessage, whatsappLink } from "@/utils/whatsapp";
 import { WHATSAPP_PHONE } from "@/config/constants";
 import { VITRINA_FORZADA } from "@/lib/store-status";
+import { BUSINESS } from "@/lib/seo/business";
 import ProductCard from "@/components/ProductCard";
 import { enTemporadaDieciochera, esProductoDieciochero } from "@/lib/fiestas-patrias";
 import BanderaChile from "@/components/fiestas/BanderaChile";
@@ -374,7 +375,15 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
 
               {vitrina && (
                 <p className="mt-3 text-sm text-neutral-500">
-                  Te confirmamos por WhatsApp y lo retiras en el local, de lunes a viernes de 10:00 a 19:00.
+                  Te confirmamos por WhatsApp y lo retiras en el local, de lunes a viernes de 10:00 a 19:00.{" "}
+                  <a
+                    href={BUSINESS.uberEats}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="o-focus rounded font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800"
+                  >
+                    ¿No puedes venir? Pídelo por Uber Eats
+                  </a>
                 </p>
               )}
 

@@ -16,6 +16,7 @@ import { useSiteCopy } from "@/hooks/useSiteCopy";
 import { enTemporadaDieciochera, RUTA_FIESTAS_PATRIAS } from "@/lib/fiestas-patrias";
 import BanderaChile from "@/components/fiestas/BanderaChile";
 import AhorroBienvenida from "@/components/carrito/AhorroBienvenida";
+import { BUSINESS } from "@/lib/seo/business";
 
 const clp = (n: number) => `$${Math.round(n).toLocaleString("es-CL")}`;
 
@@ -326,6 +327,15 @@ export default function CartPage() {
                   Te confirmamos disponibilidad y forma de pago. Lo retiras en Av. José Pedro
                   Alessandri 2010, Local A, de lunes a viernes de 10:00 a 19:00.
                 </p>
+                {/* Para quien no puede venir: Uber Eats despacha el mismo catálogo. */}
+                <a
+                  href={BUSINESS.uberEats}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="o-focus mt-4 block rounded-xl border border-neutral-200 px-4 py-3 text-center text-sm font-medium text-neutral-700 transition-colors hover:border-brand-300 hover:text-brand-700"
+                >
+                  ¿No puedes venir? Pídelo por Uber Eats
+                </a>
               </>
             ) : (
               <>
