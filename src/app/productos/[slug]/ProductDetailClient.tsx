@@ -12,6 +12,7 @@ import { useStoreSettings } from "@/hooks/useStoreSettings";
 import { isProductVisible } from "@/services/products";
 import { buildSingleProductLink, productPickupOrderMessage, whatsappLink } from "@/utils/whatsapp";
 import { WHATSAPP_PHONE } from "@/config/constants";
+import { VITRINA_FORZADA } from "@/lib/store-status";
 import ProductCard from "@/components/ProductCard";
 import { enTemporadaDieciochera, esProductoDieciochero } from "@/lib/fiestas-patrias";
 import BanderaChile from "@/components/fiestas/BanderaChile";
@@ -133,7 +134,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
   const outOfStock = product.stock <= 0;
   const lowStock = product.stock > 0 && product.stock <= 5;
   const isBundle = Boolean(activeBundleConfig?.isBundle);
-  const vitrina = Boolean(settings?.previewMode);
+  const vitrina = VITRINA_FORZADA || Boolean(settings?.previewMode);
 
   const handleAddToCart = () => {
     if (isBundle && !isPackValid) {

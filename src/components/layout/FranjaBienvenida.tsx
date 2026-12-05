@@ -6,6 +6,7 @@ import { useSession } from "next-auth/react";
 import { GiftIcon } from "@heroicons/react/24/outline";
 import { BIENVENIDA_COPY } from "@/lib/bienvenida";
 import { useStoreSettings } from "@/hooks/useStoreSettings";
+import { VITRINA_FORZADA } from "@/lib/store-status";
 
 /**
  * La franja que le cuenta al visitante que existe el descuento de bienvenida.
@@ -77,7 +78,7 @@ export default function FranjaBienvenida() {
 
   // En vitrina no hay checkout donde usar el cupón: ofrecerlo es prometer un
   // descuento que nadie puede cobrar.
-  if (settings?.previewMode !== false) return null;
+  if (VITRINA_FORZADA || settings?.previewMode !== false) return null;
   if (cerrada || status === "loading") return null;
   // Con sesión sólo se muestra si de verdad tiene un cupón esperando.
   if (status === "authenticated" && tieneCupon !== true) return null;

@@ -13,6 +13,7 @@ import AvisoConcursoInstagram from "@/components/AvisoConcursoInstagram";
 import { useCategories } from "@/hooks/useCategories";
 import { DEFAULT_BLOCKS, type PageBlock } from "@/lib/page-blocks";
 import { BUSINESS } from "@/lib/seo/business";
+import { VITRINA_FORZADA } from "@/lib/store-status";
 import { useSiteCopy } from "@/hooks/useSiteCopy";
 import {
   RUTA_FIESTAS_PATRIAS,
@@ -223,7 +224,7 @@ function HeroBlock({
 }) {
   const router = useRouter();
   const { t } = useSiteCopy();
-  const vitrina = Boolean(storeSettings?.previewMode);
+  const vitrina = VITRINA_FORZADA || Boolean(storeSettings?.previewMode);
   const [heroQuery, setHeroQuery] = useState("");
 
   const submitHeroSearch = (e: React.FormEvent) => {
@@ -482,7 +483,7 @@ function FeaturesBlock() {
   const { settings } = useStoreSettings();
   // En vitrina la web no despacha ni cobra: prometer "envío en 24-48h" y
   // "pago seguro" describe una tienda que hoy no existe. Se muestra lo que sí.
-  const items = settings?.previewMode
+  const items = VITRINA_FORZADA || settings?.previewMode
     ? [
         { icon: MessageCircle, text: "Pedidos por WhatsApp" },
         { icon: Store,         text: "Retiro en el local" },
