@@ -460,8 +460,8 @@ function HeroBlock({
                 <div className="bg-white/10 border border-white/15 rounded-2xl p-4 flex items-center gap-3">
                   <Truck className="w-8 h-8 text-brand-400 shrink-0" />
                   <div>
-                    <p className="text-sm font-semibold leading-snug text-white">Envío rápido</p>
-                    <p className="text-brand-300 text-xs">Llega en 24-48h</p>
+                    <p className="text-sm font-semibold leading-snug text-white">Despacho en Ñuñoa</p>
+                    <p className="text-brand-300 text-xs">Flash o agendado · retiro gratis</p>
                   </div>
                 </div>
                 <div className="bg-white/10 border border-white/15 rounded-2xl p-4 flex items-center gap-3">
@@ -484,8 +484,9 @@ function HeroBlock({
 
 function FeaturesBlock() {
   const { settings } = useStoreSettings();
-  // En vitrina la web no despacha ni cobra: prometer "envío en 24-48h" y
-  // "pago seguro" describe una tienda que hoy no existe. Se muestra lo que sí.
+  // En vitrina la web no despacha ni cobra: prometer despacho y pago describe
+  // una tienda que todavía no existe. Se muestra lo que sí. Abierta, lo que
+  // dice tiene que ser lo que ofrece el checkout: flash (Uber) o agendado.
   const items = vitrinaForzada() || settings?.previewMode
     ? [
         { icon: MessageCircle, text: "Pedidos por WhatsApp" },
@@ -493,9 +494,9 @@ function FeaturesBlock() {
         { icon: Package,       text: "Punto MercadoLibre y Bluexpress" },
       ]
     : [
-        { icon: Truck,      text: "Envío en 24-48h" },
-        { icon: BadgeCheck, text: "Calidad garantizada" },
-        { icon: Shield,     text: "Pago 100% seguro" },
+        { icon: Truck,      text: "Despacho flash o agendado" },
+        { icon: Store,      text: "Retiro gratis en el local" },
+        { icon: Shield,     text: "Pago seguro con Mercado Pago" },
       ];
   return (
     <section className="bg-brand-900">

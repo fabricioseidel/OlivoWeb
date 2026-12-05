@@ -110,6 +110,15 @@ const Footer = () => {
                     </svg>
                   </a>
                 )}
+                <a
+                  href={BUSINESS.uberEats}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Pídenos por Uber Eats"
+                  className="o-focus flex h-9 items-center justify-center rounded-lg border border-white/15 px-2.5 text-xs font-bold o-footer-muted transition-colors hover:border-brand-400 hover:bg-brand-600 hover:text-white"
+                >
+                  Uber Eats
+                </a>
               </div>
             )}
           </div>
