@@ -7,6 +7,7 @@ import type { ToastType } from "@/components/ui/Toast";
 import { normalizePaymentMethod, STAFF_CREDIT } from "@/lib/pos/payments";
 import { exigirRol, PERSONAL } from "@/lib/action-auth";
 import { calcularPreciosVenta, type PrecioBase } from "@/lib/pos/precios-venta";
+import { ofertaVigente } from "@/lib/pricing";
 
 type SaleActionState = {
   ok?: boolean;
@@ -87,14 +88,18 @@ export async function createSaleAction(data: CreateSaleActionInput): Promise<Sal
     }
 
     // Precios vigentes de la base: el que manda la pantalla no se usa.
+    const ahora = new Date();
     const barcodes = [...new Set(data.items.map((it) => String(it.product_id)))];
     const { data: filas, error: errPrecios } = await supabaseServer
       .from("products")
-      .select("barcode, sale_price, offer_price")
+      .select("barcode, sale_price, offer_price, offer_ends_at")
       .in("barcode", barcodes);
     if (errPrecios) throw errPrecios;
     const precios = new Map<string, PrecioBase>(
-      (filas ?? []).map((f) => [String(f.barcode), { sale_price: f.sale_price, offer_price: f.offer_price }]),
+      (filas ?? []).map((f) => [
+        String(f.barcode),
+        { sale_price: f.sale_price, offer_price: ofertaVigente(f.offer_price, f.offer_ends_at, ahora) },
+      ]),
     );
     const calculo = calcularPreciosVenta(
       data.items.map((it) => ({ barcode: String(it.product_id), qty: Number(it.quantity), name: it.name })),

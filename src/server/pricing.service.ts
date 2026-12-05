@@ -5,6 +5,7 @@ import {
   TASA_IVA,
   diagnosticarPrecio,
   variacionCosto,
+  ofertaVigente,
   type ModoRedondeo,
 } from "@/lib/pricing";
 
@@ -161,6 +162,7 @@ type FilaProducto = {
   category: string | null;
   sale_price: number | null;
   offer_price: number | null;
+  offer_ends_at: string | null;
   is_active: boolean | null;
   price_reviewed_at: string | null;
   margin_override: number | null;
@@ -224,7 +226,7 @@ export async function obtenerFotoPrecios(): Promise<FotoPrecios> {
     await Promise.all([
       traerTodo<FilaProducto>(
         "products",
-        "barcode, name, category, sale_price, offer_price, is_active, price_reviewed_at, margin_override"
+        "barcode, name, category, sale_price, offer_price, offer_ends_at, is_active, price_reviewed_at, margin_override"
       ),
       traerTodo<FilaProveedor>(
         "product_suppliers",
@@ -271,6 +273,7 @@ export async function obtenerFotoPrecios(): Promise<FotoPrecios> {
   }
 
   const filas: FilaPrecio[] = [];
+  const ahora = new Date();
 
   for (const p of productos) {
     if (p.is_active === false) continue; // no está a la venta a propósito
@@ -347,7 +350,7 @@ export async function obtenerFotoPrecios(): Promise<FotoPrecios> {
       nombre: p.name,
       categoria: p.category,
       precioVenta,
-      precioOferta: numero(p.offer_price),
+      precioOferta: ofertaVigente(p.offer_price, p.offer_ends_at, ahora),
       costoNeto,
       costoBruto: diagnostico?.costoBruto ?? null,
       margenObjetivo,
