@@ -33,6 +33,7 @@ import { assertOrdersEnabled } from '@/server/store-status.service';
 import { PREVIEW_HTTP_STATUS } from '@/lib/store-status';
 import { auditLog } from '@/server/audit.service';
 import { despacharPedidoFlash } from '@/server/entrega-flash.service';
+import { avisarTiendaPedidoPagado } from '@/server/aviso-tienda.service';
 import {
   bloqueadosParaVenta,
   mensajeBloqueo,
@@ -857,6 +858,7 @@ export async function POST(request: NextRequest) {
       if (shippingMethod === 'flash') {
         await despacharPedidoFlash({ ...order, id: order.id }, 'cupon');
       }
+      await avisarTiendaPedidoPagado(String(order.id));
       return NextResponse.json({ success: true, orderId: order.id, initPoint: null, pagadoConCupon: true });
     }
 

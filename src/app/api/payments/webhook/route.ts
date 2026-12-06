@@ -3,6 +3,7 @@ import { MercadoPagoConfig, Payment } from 'mercadopago';
 import { supabaseServer } from '@/lib/supabase-server';
 import { auditLog } from '@/server/audit.service';
 import { restoreOrderStock } from '@/server/inventory.service';
+import { avisarTiendaPedidoPagado } from '@/server/aviso-tienda.service';
 import { despacharPedidoFlash } from '@/server/entrega-flash.service';
 import { addBonusPoints, earnPoints } from '@/server/loyalty.service';
 import { sendOrderCancelledEmail } from '@/server/email.service';
@@ -130,6 +131,7 @@ export async function POST(request: NextRequest) {
             actor: 'mp-webhook',
             details: { paymentId: String(paymentId), amount: paidAmount, mpStatus: status },
           });
+          await avisarTiendaPedidoPagado(orderId);
 
           // Los puntos se ganan acá y no al crear el pedido. Antes se daban al
           // apretar comprar, sin nada que los revirtiera: bastaba llegar al
