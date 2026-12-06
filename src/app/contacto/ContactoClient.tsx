@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useToast } from "@/contexts/ToastContext";
 import { useSession } from "next-auth/react";
-import { MessageCircle, Mail, Phone, MapPin, User, FileText, Send } from "lucide-react";
+import { MessageCircle, Mail, Phone, MapPin, User, FileText, Send, Instagram, Bike } from "lucide-react";
 import OlivoButton from "@/components/OlivoButton";
 import OlivoInput from "@/components/OlivoInput";
 import { BUSINESS, whatsappLink } from "@/lib/seo/business";
@@ -97,7 +97,7 @@ export default function ContactoClient() {
           <MessageCircle className="w-6 h-6 mr-2" />
           Chat directo por WhatsApp
         </button>
-        <p className="text-sm text-gray-500 mt-3">Tiempo de respuesta promedio: 5 minutos</p>
+        <p className="text-sm text-gray-500 mt-3">Respondemos de lunes a viernes, de 10:00 a 19:00.</p>
       </div>
 
       <div className="grid md:grid-cols-3 gap-6 mb-12">
@@ -122,6 +122,27 @@ export default function ContactoClient() {
           <h2 className="font-semibold text-gray-900 mb-1">Dirección</h2>
           <p className="text-sm text-gray-600">{BUSINESS.addressFull}</p>
         </div>
+      </div>
+
+      <div className="flex flex-col sm:flex-row gap-3 justify-center mb-12">
+        <a
+          href={BUSINESS.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="o-focus inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm font-bold text-gray-900 hover:bg-gray-50"
+        >
+          <Instagram className="size-5" aria-hidden="true" />
+          Síguenos en Instagram @olivomarkett
+        </a>
+        <a
+          href={BUSINESS.uberEats}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="o-focus inline-flex items-center justify-center gap-2 rounded-xl bg-black px-5 py-3 text-sm font-bold text-white hover:bg-neutral-800"
+        >
+          <Bike className="size-5" aria-hidden="true" />
+          Pídenos también por Uber Eats
+        </a>
       </div>
 
       <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-6 md:p-8">

@@ -6,7 +6,7 @@ export type Coupon = {
   code: string;
   name: string;
   description?: string;
-  discount_type: "percentage" | "fixed_amount" | "free_shipping";
+  discount_type: "percentage" | "fixed_amount" | "free_shipping" | "full_cart";
   discount_value: number;
   min_purchase: number;
   max_discount?: number;
@@ -132,6 +132,13 @@ export async function validateCoupon(
       break;
     case "free_shipping":
       discount = 0; // Handled separately in checkout
+      break;
+    case "full_cart":
+      // Premio o gift card: un monto a favor del cliente, no una promoción.
+      // Cubre cualquier producto, también los que están en oferta, hasta el
+      // subtotal de productos. El envío nunca entra: se paga aparte o se
+      // retira en el local.
+      discount = Math.min(coupon.discount_value, Math.max(0, cartTotal));
       break;
   }
 

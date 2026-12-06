@@ -57,17 +57,33 @@ export function toStoreStatus(input: {
 }
 
 /**
- * Vitrina forzada desde el código, sin depender de la configuración.
+ * Día y hora en que la web empieza a vender (lunes 7 de diciembre de 2026,
+ * 00:00 de Chile). Antes de eso se ve completa, con el aviso, y el servidor
+ * rechaza todo pedido igual que en el modo vitrina normal.
  *
- * Se usa cuando la tienda web tiene que dejar de vender YA y no se puede (o
- * no conviene) tocar `settings`: con esto activo la web se ve completa, con el
- * aviso, y el servidor rechaza todo pedido igual que en el modo vitrina normal.
- *
- * Para volver a vender: definir `NEXT_PUBLIC_VITRINA_FORZADA=0` en Vercel (o
- * quitar esto) y publicar; después, apagar el modo vitrina del panel.
+ * Abre sola: no depende de que alguien publique ni toque `settings` ese día.
  */
-export const VITRINA_FORZADA = process.env.NEXT_PUBLIC_VITRINA_FORZADA !== "0";
+export const APERTURA_WEB = new Date("2026-12-07T00:00:00-03:00");
+
+/**
+ * ¿La vitrina está forzada desde el código, sin importar la configuración?
+ *
+ * - `NEXT_PUBLIC_VITRINA_FORZADA=1` la fuerza siempre (para dejar de vender YA
+ *   sin tocar `settings`).
+ * - `NEXT_PUBLIC_VITRINA_FORZADA=0` no la fuerza nunca (lo usan los tests).
+ * - Sin la variable, está forzada hasta `APERTURA_WEB` y después manda el
+ *   panel (`preview_mode`).
+ *
+ * Es una función y no una constante: un servidor que arrancó el domingo tiene
+ * que abrir el lunes sin reiniciarse.
+ */
+export function vitrinaForzada(ahora: Date = new Date()): boolean {
+  const env = process.env.NEXT_PUBLIC_VITRINA_FORZADA;
+  if (env === "1") return true;
+  if (env === "0") return false;
+  return ahora.getTime() < APERTURA_WEB.getTime();
+}
 
 export const VITRINA_FORZADA_MENSAJE =
-  "Por ahora no cobramos en la web: arma tu pedido y envíalo por WhatsApp. " +
-  "Te confirmamos y lo retiras en el local.";
+  "Desde el lunes 7 de diciembre puedes comprar aquí, con despacho o retiro en el local. " +
+  "Mientras tanto, arma tu pedido y envíalo por WhatsApp.";

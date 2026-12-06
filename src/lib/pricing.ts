@@ -146,6 +146,33 @@ export function baseDescontable(lineas: LineaDescontable[]): number {
   return base;
 }
 
+/**
+ * La oferta que sigue vigente, o `null` si no hay o ya venció.
+ *
+ * `offer_ends_at` existe desde las ofertas de lanzamiento (05-12-2026), pero
+ * nadie lo leía: una oferta "válida hasta el 31/12" se habría seguido cobrando
+ * en enero. Cada lectura de `offer_price` desde la base tiene que pasar por
+ * acá antes de llegar a `precioEfectivo`.
+ *
+ * - Sin fecha de término, la oferta no vence (las antiguas no tienen fecha).
+ * - La fecha es el último instante válido: en ese momento exacto ya no rige.
+ * - `ahora` se pasa desde afuera para que el módulo siga sin leer el reloj.
+ */
+export function ofertaVigente(
+  precioOferta: unknown,
+  terminaEl: unknown,
+  ahora: Date
+): number | null {
+  if (precioOferta === null || precioOferta === undefined) return null;
+  const oferta = Number(precioOferta);
+  if (!esFinito(oferta) || oferta <= 0) return null;
+  if (terminaEl !== null && terminaEl !== undefined && terminaEl !== '') {
+    const fin = new Date(String(terminaEl)).getTime();
+    if (esFinito(fin) && fin <= ahora.getTime()) return null;
+  }
+  return oferta;
+}
+
 /** ¿Hay una oferta vigente que efectivamente baja el precio? */
 export function hayOferta(precioVenta: unknown, precioOferta?: unknown): boolean {
   return precioEfectivo(precioVenta, precioOferta) < precioEfectivo(precioVenta);

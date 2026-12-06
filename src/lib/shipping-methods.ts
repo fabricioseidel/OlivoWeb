@@ -93,11 +93,11 @@ export function avisoFlashNoDisponible(
         ? `El envío flash está disponible mientras el local está abierto: ${horario.semana} de lunes a viernes y ${horario.finDeSemana} sábados y domingos.`
         : `El envío flash está disponible mientras el local está abierto: ${horario.semana} de lunes a viernes.`;
     case "sobre-el-tope":
-      return "Ahora mismo el envío flash está más caro de lo habitual por alta demanda, así que no lo estamos ofreciendo. Podés agendar tu entrega.";
+      return "Ahora mismo el envío flash está más caro de lo habitual por alta demanda, así que no lo estamos ofreciendo. Puedes agendar tu entrega.";
     case "sin-cobertura":
       return "El envío flash todavía no llega a esa dirección, pero sí podemos llevártelo en nuestra ronda de reparto.";
     case "uber-no-responde":
-      return "No pudimos consultar el envío flash en este momento. Podés agendar tu entrega o volver a intentar en un rato.";
+      return "No pudimos consultar el envío flash en este momento. Puedes agendar tu entrega o volver a intentar en un rato.";
     default:
       // "no-configurado" incluido: si la tienda no tiene el flash, no hay por
       // qué nombrarle al cliente un servicio que no existe.

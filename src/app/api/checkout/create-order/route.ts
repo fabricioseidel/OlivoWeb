@@ -7,7 +7,7 @@ import { recordCouponUsage, getCouponByCode, validateCoupon } from '@/server/cou
 import { redeemPoints, getLoyaltyConfig, getCustomerPoints } from '@/server/loyalty.service';
 import { createPaymentPreference } from '@/server/payments.service';
 import { quoteAgendado, FACTOR_CALLES } from '@/lib/shipping-policy';
-import { precioEfectivo, baseDescontable } from '@/lib/pricing';
+import { precioEfectivo, baseDescontable, ofertaVigente } from '@/lib/pricing';
 import { expandBundleForDeduction } from '@/lib/bundle';
 import {
   quoteFlash,
@@ -31,6 +31,9 @@ import { getClientIp } from "@/lib/rate-limit";
 import { limiteGlobal } from "@/server/limite-intentos";
 import { assertOrdersEnabled } from '@/server/store-status.service';
 import { PREVIEW_HTTP_STATUS } from '@/lib/store-status';
+import { auditLog } from '@/server/audit.service';
+import { despacharPedidoFlash } from '@/server/entrega-flash.service';
+import { avisarTiendaPedidoPagado } from '@/server/aviso-tienda.service';
 import {
   bloqueadosParaVenta,
   mensajeBloqueo,
@@ -407,7 +410,7 @@ export async function POST(request: NextRequest) {
     // CartItem.id corresponde al barcode del producto (ver mapSupaToUI en services/products.ts)
     const { data: dbProducts, error: productsErr } = await supabaseServer
       .from('products')
-      .select('id, barcode, stock, name, sale_price, offer_price, is_active, features')
+      .select('id, barcode, stock, name, sale_price, offer_price, offer_ends_at, is_active, features')
       .in('barcode', items.map((i: any) => i.id));
 
     if (productsErr || !dbProducts) {
@@ -463,7 +466,10 @@ export async function POST(request: NextRequest) {
       // que es el mismo que la vitrina puso en el carrito. Acá se cobraba
       // `sale_price` a secas, ignorando la oferta: el 14-08-2026 un pedido real
       // salió $800 por encima de lo que el cliente vio en pantalla.
-      const precioUnitario = precioEfectivo(dbProduct.sale_price, dbProduct.offer_price);
+      const precioUnitario = precioEfectivo(
+        dbProduct.sale_price,
+        ofertaVigente(dbProduct.offer_price, dbProduct.offer_ends_at, new Date())
+      );
 
       let itemName = dbProduct.name;
       if (item.selectedOptions && Array.isArray(item.selectedOptions) && item.selectedOptions.length > 0) {
@@ -517,7 +523,7 @@ export async function POST(request: NextRequest) {
           const p = dbProducts.find((d: any) => String(d.barcode) === String(i.id));
           return {
             precioVenta: p?.sale_price,
-            precioOferta: p?.offer_price,
+            precioOferta: ofertaVigente(p?.offer_price, p?.offer_ends_at, new Date()),
             cantidad: Number(i.quantity),
           };
         })
@@ -821,14 +827,39 @@ export async function POST(request: NextRequest) {
     // cubran todo, la preferencia lanzaba y la orden quedaba creada, con el
     // stock ya descontado y sin ninguna forma de pagarse.
     if (serverTotal <= 0) {
-      await revertirOrden();
-      return NextResponse.json(
-        {
-          error:
-            'El total quedó en $0 y el pago no se puede procesar. Quita parte del descuento o agrega un producto.',
-        },
-        { status: 400 }
-      );
+      // Un premio o gift card que cubre el pedido completo: no hay nada que
+      // cobrar, así que el pedido nace pagado (con el cupón) y pasa directo a
+      // preparación. Todo lo que llevó a este total lo calculó el servidor:
+      // precios de la base, envío y cupón validado más arriba.
+      if (couponDiscount + pointsDiscount <= 0) {
+        await revertirOrden();
+        return NextResponse.json({ error: 'El total del pedido no es válido.' }, { status: 400 });
+      }
+      const { error: errPagado } = await supabaseServer
+        .from('orders')
+        .update({
+          payment_status: 'paid',
+          payment_method: 'cupon',
+          status: 'processing',
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', order.id);
+      if (errPagado) {
+        await revertirOrden();
+        return NextResponse.json({ error: 'No pudimos registrar el pedido. Intenta de nuevo.' }, { status: 500 });
+      }
+      await auditLog({
+        action: 'ORDER_PAID',
+        entity: 'orders',
+        entityId: String(order.id),
+        actor: 'cupon',
+        details: { couponCode: couponCode || null, descuento: couponDiscount + pointsDiscount, cobrado: 0 },
+      });
+      if (shippingMethod === 'flash') {
+        await despacharPedidoFlash({ ...order, id: order.id }, 'cupon');
+      }
+      await avisarTiendaPedidoPagado(String(order.id));
+      return NextResponse.json({ success: true, orderId: order.id, initPoint: null, pagadoConCupon: true });
     }
 
     if (paymentMethod === 'mercadopago') {

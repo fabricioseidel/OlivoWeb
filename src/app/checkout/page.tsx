@@ -301,7 +301,7 @@ export default function CheckoutPage() {
       setFlashNoConsultado(
         !calle
           ? "todavía no hay dirección"
-          : "la dirección no trae comuna — elegí una sugerencia del buscador"
+          : "la dirección no trae comuna — elige una sugerencia del buscador"
       );
       return;
     }
@@ -631,7 +631,9 @@ export default function CheckoutPage() {
       }
 
       // Validación extra: MercadoPago no acepta total = 0
-      if (selectedPaymentMethod === 'mercadopago' && total <= 0) {
+      // Con un premio o gift card que cubre todo, el servidor registra el
+      // pedido como pagado y no hay nada que cobrar.
+      if (selectedPaymentMethod === 'mercadopago' && total <= 0 && !appliedCoupon?.code) {
         alert('❌ El total del pedido debe ser mayor a $0 para procesar el pago con MercadoPago.');
         setLoading(false);
         return;
@@ -677,6 +679,12 @@ export default function CheckoutPage() {
           throw new Error(data.error || `Error del servidor (${response.status})`);
         }
         setLoading(false);
+        return;
+      }
+
+      // ── CUBIERTO POR CUPÓN: no hay pago que abrir ──
+      if (data.pagadoConCupon) {
+        router.push(`/checkout/confirmacion?orderId=${data.orderId}`);
         return;
       }
 

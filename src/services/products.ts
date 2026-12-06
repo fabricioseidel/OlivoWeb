@@ -2,6 +2,7 @@ import { supabase } from '@/lib/supabase';
 import { slugify } from '@/utils/string-utils';
 import { SupaProduct, ProductUI } from '@/types';
 import { calculateBundleStock } from '@/lib/bundle';
+import { ofertaVigente } from '@/lib/pricing';
 
 // Use a repo-shipped placeholder. Files under /public/uploads may exist locally but
 // won't be present in Vercel unless committed, causing 404/next-image 400.
@@ -54,10 +55,9 @@ export function mapSupaToUI(p: SupaProduct): ProductUI {
   }
 
   const rawSalePrice = Number(p.sale_price ?? 0);
-  const rawOfferPrice =
-    p.offer_price !== null && p.offer_price !== undefined && Number(p.offer_price) > 0
-      ? Number(p.offer_price)
-      : undefined;
+  // Una oferta vencida (`offer_ends_at` pasado) se ignora: vitrina y caja
+  // vuelven solas al precio normal sin que nadie tenga que borrarla.
+  const rawOfferPrice = ofertaVigente(p.offer_price, p.offer_ends_at, new Date()) ?? undefined;
 
   return {
     id: String(p.barcode),
@@ -104,7 +104,7 @@ export function mapSupaToUI(p: SupaProduct): ProductUI {
  * costo cargado —requisito para publicarlo— existe `costo_cargado`.
  */
 export const COLUMNAS_PUBLICAS =
-  'barcode, name, category, sale_price, offer_price, image_url, gallery, stock, featured, is_active, by_weight, min_stock, optimum_stock, measurement_unit, measurement_value, updated_at, description, features, verified_at, costo_cargado';
+  'barcode, name, category, sale_price, offer_price, offer_ends_at, image_url, gallery, stock, featured, is_active, by_weight, min_stock, optimum_stock, measurement_unit, measurement_value, updated_at, description, features, verified_at, costo_cargado';
 
 /** Lo que ve el panel: lo público más costos y márgenes. Sólo desde el servidor. */
 export const COLUMNAS_PANEL = `${COLUMNAS_PUBLICAS}, purchase_price, suggested_price, reorder_threshold, margin_override, price_reviewed_at`;
